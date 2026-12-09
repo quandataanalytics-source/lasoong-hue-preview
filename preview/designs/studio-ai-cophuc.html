@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Cổ Phục Triều Nguyễn AI 19.000đ, LaSoong Huế</title>
+  <meta name="description" content="Trải nghiệm tạo bộ ba chân dung cổ phục Triều Nguyễn 1080x1920 đóng triện son và nhận thẻ ưu đãi trực tiếp tại Cố đô Huế." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./hallmark-hue.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-nav">
+      <a href="design-prototype-desktop.html" class="wordmark" data-i18n="brand">LaSoong Studio Cổ Phục</a>
+      <ul class="nav-links">
+        <li><a href="design-prototype-desktop.html" data-i18n="navHome">Về trang chủ</a></li>
+        <li><a href="#gallery" data-i18n="navSamples">Bộ ba mẫu 1080×1920</a></li>
+        <li><a href="#try-studio" data-i18n="navTry">Thử tải selfie</a></li>
+        <li><a href="#perks" data-i18n="navPerks">Thẻ ưu đãi và mã thưởng</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" onclick="setStudioLang('vi', this)">VI</button>
+          <button type="button" class="lang-btn" onclick="setStudioLang('en', this)">EN</button>
+        </div>
+        <a href="#try-studio" class="btn btn--sm" data-i18n="navBtn">Thử ngay</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero & Immediate Trio Display -->
+    <section id="gallery" class="section section--hero">
+      <div class="container">
+        <div class="sec-head">
+          <h1 style="font-size: var(--text-display-s);" data-i18n="hTitle">Bộ ba Cổ phục AI 19.000đ</h1>
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <p class="lead" data-i18n="hLead">Nhận ba ảnh Story 1080×1920 đóng triện son và thẻ ưu đãi.</p>
+            <div class="cta-row">
+              <button type="button" id="storyFrameToggle" class="btn--secondary" onclick="toggleStoryFrame()" data-i18n="toggleOn">Đang bật khung xem thử Story</button>
+              <a href="#try-studio" class="btn" data-i18n="hCta">Thử tải selfie ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-trio">
+          <div class="story-print">
+            <div class="story-surface" onclick="openModal('../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png', 'Mẫu 01, Nhật Bình Hoàng Cung')">
+              <img src="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" alt="Thành phẩm Story Nhật Bình Hoàng Cung 1080x1920 kèm triện son" />
+              <div class="story-overlay" data-story-chrome>
+                <div>
+                  <div class="story-bars">
+                    <span class="story-bar story-bar--active"></span>
+                    <span class="story-bar"></span>
+                    <span class="story-bar"></span>
+                  </div>
+                  <div class="story-meta">Nguyễn Minh Quân, vừa đăng</div>
+                </div>
+                <div class="story-reply">Chia sẻ lên tin Facebook hoặc TikTok</div>
+              </div>
+            </div>
+            <div class="story-actions">
+              <span class="story-title" data-i18n="m1Title">Nhật Bình Hoàng Cung (1080×1920)</span>
+              <a href="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" download class="btn--secondary" data-i18n="dlLabel">Tải ảnh PNG</a>
+            </div>
+          </div>
+
+          <div class="story-print">
+            <div class="story-surface" onclick="openModal('../../assets/ai-cophuc-samples/story-02-ao-tac-cong-thanh.png', 'Mẫu 02, Long Bào Cổng Thành')">
+              <img src="../../assets/ai-cophuc-samples/story-02-ao-tac-cong-thanh.png" alt="Thành phẩm Story Long Bào Cổng Thành 1080x1920 kèm triện son" />
+              <div class="story-overlay" data-story-chrome>
+                <div>
+                  <div class="story-bars">
+                    <span class="story-bar story-bar--active"></span>
+                    <span class="story-bar story-bar--active"></span>
+                    <span class="story-bar"></span>
+                  </div>
+                  <div class="story-meta">Nguyễn Minh Quân, vừa đăng</div>
+                </div>
+                <div class="story-reply">Nhạc nền: Nhã nhạc Cung đình Huế</div>
+              </div>
+            </div>
+            <div class="story-actions">
+              <span class="story-title" data-i18n="m2Title">Long Bào Cổng Thành (1080×1920)</span>
+              <a href="../../assets/ai-cophuc-samples/story-02-ao-tac-cong-thanh.png" download class="btn--secondary" data-i18n="dlLabel">Tải ảnh PNG</a>
+            </div>
+          </div>
+
+          <div class="story-print">
+            <div class="story-surface" onclick="openModal('../../assets/ai-cophuc-samples/story-03-kieu-son-hoang-thanh.png', 'Mẫu 03, Kiệu Son Hoàng Thành')">
+              <img src="../../assets/ai-cophuc-samples/story-03-kieu-son-hoang-thanh.png" alt="Thành phẩm Story Kiệu Son Hoàng Thành 1080x1920 kèm triện son" />
+              <div class="story-overlay" data-story-chrome>
+                <div>
+                  <div class="story-bars">
+                    <span class="story-bar story-bar--active"></span>
+                    <span class="story-bar story-bar--active"></span>
+                    <span class="story-bar story-bar--active"></span>
+                  </div>
+                  <div class="story-meta">Nguyễn Minh Quân, vừa đăng</div>
+                </div>
+                <div class="story-reply">Gắn thẻ LaSoong tại Đại Nội</div>
+              </div>
+            </div>
+            <div class="story-actions">
+              <span class="story-title" data-i18n="m3Title">Kiệu Son Hoàng Thành (1080×1920)</span>
+              <a href="../../assets/ai-cophuc-samples/story-03-kieu-son-hoang-thanh.png" download class="btn--secondary" data-i18n="dlLabel">Tải ảnh PNG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Live Canvas Customizer (100% file:// safe export via FileReader DataURL) -->
+    <section id="try-studio" class="section section--band-soft">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="tryTitle">Thử tải ảnh chân dung và đóng dấu triện son</h2>
+          <p class="lead" data-i18n="tryLead">Chọn ảnh từ máy của bạn để tạo bản xem trước khổ 1080×1920 với tên và con dấu riêng ngay trên trình duyệt.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="well">
+            <div class="field-group">
+              <label for="selfieInput" data-i18n="lblUpload">1. Chọn ảnh chân dung (JPG hoặc PNG)</label>
+              <label for="selfieInput" class="upload-zone">
+                <strong id="uploadText" data-i18n="upHint">Nhấn vào đây để chọn ảnh từ máy</strong>
+              </label>
+              <input id="selfieInput" type="file" accept="image/*" class="visually-hidden" onchange="handleSelfieUpload(event)" />
+            </div>
+
+            <div class="field-group">
+              <label for="guestName" data-i18n="lblName">2. Họ tên khắc trên ảnh và Thẻ Đặc quyền</label>
+              <input id="guestName" type="text" class="input-square" value="Nguyễn Minh Quân" oninput="syncDeliverables(); renderLiveCanvas();" />
+            </div>
+
+            <div class="field-group">
+              <label for="attireStyle" data-i18n="lblStyle">3. Bộ sưu tập cổ phục Triều Nguyễn</label>
+              <select id="attireStyle" class="input-square" onchange="renderLiveCanvas()">
+                <option value="nhatbinh">Nữ giới: Nhật Bình Hoàng Cung</option>
+                <option value="aotac">Nam giới: Long Bào Cổng Thành</option>
+                <option value="kieuson">Bối cảnh: Kiệu Son Đại Nội</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="sealText" data-i18n="lblSeal">4. Nội dung con dấu triện son</label>
+              <select id="sealText" class="input-square" onchange="renderLiveCanvas()">
+                <option value="CỐ ĐÔ HUẾ">CỐ ĐÔ HUẾ</option>
+                <option value="HOÀNG THÀNH">HOÀNG THÀNH</option>
+                <option value="ĐẠI NỘI 2026">ĐẠI NỘI 2026</option>
+              </select>
+            </div>
+
+            <div class="cta-row">
+              <button type="button" class="btn" onclick="runGenerationAnimation()" data-i18n="genBtn">Tạo bản xem thử đóng triện</button>
+              <button type="button" class="btn--secondary" onclick="downloadCustomPng()" data-i18n="dlCustom">Tải bản cá nhân 1080×1920</button>
+            </div>
+
+            <div id="genStatus" class="status-banner" data-i18n="demoHonest">
+              Ghi chú minh bạch: bản mẫu HTML xuất khung Story 1080×1920 và triện son ngay tại trình duyệt. Ở bản Next.js sản xuất, API máy chủ sẽ ghép cổ phục giữ nét mặt gốc trong 15 giây với giá thành API khoảng 1.000đ mỗi bộ.
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <div>
+              <canvas id="liveCanvas" class="preview-canvas" width="1080" height="1920" aria-label="Bản xem trước chân dung Cổ phục 1080×1920"></canvas>
+              <p class="photo-caption" data-i18n="canvasCap">Bản xem trước trực tiếp khổ 1080×1920, sẵn sàng tải xuống dạng PNG sạch không lỗi bảo mật trình duyệt.</p>
+            </div>
+
+            <div class="well">
+              <h3 data-i18n="specTitle">Thông số gói 19.000đ khi vận hành</h3>
+              <dl class="spec-rows" style="margin-top: var(--space-md);">
+                <div class="spec-row">
+                  <dt data-i18n="s1K">Giá bán lẻ</dt>
+                  <dd>19.000đ mỗi bộ</dd>
+                </div>
+                <div class="spec-row">
+                  <dt data-i18n="s2K">Định dạng bàn giao</dt>
+                  <dd>3 ảnh PNG 1080×1920</dd>
+                </div>
+                <div class="spec-row">
+                  <dt data-i18n="s3K">Thời gian xử lý</dt>
+                  <dd>Khoảng 15 giây</dd>
+                </div>
+                <div class="spec-row">
+                  <dt data-i18n="s4K">Chi phí gọi API dự kiến</dt>
+                  <dd>800đ đến 1.500đ mỗi bộ</dd>
+                </div>
+                <div class="spec-row">
+                  <dt data-i18n="s5K">Mô hình chuyển đổi</dt>
+                  <dd>Xem thử có triện mờ, mở khoá HD bằng VietQR</dd>
+                </div>
+                <div class="spec-row">
+                  <dt data-i18n="s6K">Đơn vị xuất hoá đơn</dt>
+                  <dd>LaSoong (Tiên Phong Invest)</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Bundled Perks Card (>150k value) & Lucky Draw Pass -->
+    <section id="perks" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="pkTitle">Hai quyền lợi đi kèm đồng bộ theo tên khách hàng</h2>
+          <p class="lead" data-i18n="pkLead">Thẻ đặc quyền và mã dự thưởng được cấp ngay sau thanh toán 19.000đ để khách dùng trực tiếp khi đặt chân tới Đại Nội.</p>
+        </div>
+
+        <div class="deliverables-grid">
+          <div class="well">
+            <h3 data-i18n="card1H">Thẻ Đặc quyền Huế điện tử (tổng ưu đãi trên 150.000đ)</h3>
+            <dl class="spec-rows" style="margin-top: var(--space-md);">
+              <div class="spec-row">
+                <dt data-i18n="cOwner">Chủ thẻ</dt>
+                <dd id="cardOwner">Nguyễn Minh Quân</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="cCode">Mã xuất trình tại quầy</dt>
+                <dd class="num">LS-HUE-VIP-0819</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="cB1">Không gian Áo dài Hữu Vu</dt>
+                <dd data-i18n="cB1V">Giảm 15% phí thuê cổ phục</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="cB2">Ngự uyển Thiệu Phương</dt>
+                <dd data-i18n="cB2V">Ưu đãi set trà cung đình</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="cB3">Phủ Nội Vụ (La’art)</dt>
+                <dd data-i18n="cB3V">Quà tặng khi chọn Đế Đô Khảo Cổ Ký</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="band--ink well" style="border-color: var(--color-gold);">
+            <h3 style="color: var(--color-paper);" data-i18n="card2H">Phiếu dự thưởng hệ sinh thái LaSoong</h3>
+            <dl class="spec-rows" style="margin-top: var(--space-md); border-top-color: var(--color-gold);">
+              <div class="spec-row" style="border-bottom-color: var(--color-paper-border);">
+                <dt style="color: var(--color-gold-2);" data-i18n="cHolder">Người tham dự</dt>
+                <dd id="ticketOwner">Nguyễn Minh Quân</dd>
+              </div>
+              <div class="spec-row" style="border-bottom-color: var(--color-paper-border);">
+                <dt style="color: var(--color-gold-2);" data-i18n="cSerial">Mã quay số cuối tháng</dt>
+                <dd class="num">LS-LUCKY-2026-8819</dd>
+              </div>
+              <div class="spec-row" style="border-bottom-color: var(--color-paper-border);">
+                <dt style="color: var(--color-gold-2);" data-i18n="cPrize1">Giải đặc biệt</dt>
+                <dd data-i18n="cPrize1V">Cặp vé Tour Đêm Hoàng Cung Huế</dd>
+              </div>
+              <div class="spec-row" style="border-bottom-color: var(--color-paper-border);">
+                <dt style="color: var(--color-gold-2);" data-i18n="cPrize2">Giải hệ sinh thái</dt>
+                <dd data-i18n="cPrize2V">Vé Concert Thanh Xuân và quà Hoa hậu Việt Nam</dd>
+              </div>
+            </dl>
+            <div class="cta-row" style="margin-top: var(--space-lg);">
+              <a href="design-prototype-desktop.html#tickets" class="btn--ghost-ink" data-i18n="backTickets">Đặt kèm vé vào cổng 200.000đ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="wordmark">LaSoong Studio Cổ Phục</strong>
+        <p class="photo-caption">Cận cảnh trải nghiệm Gói 19.000đ chuẩn Hallmark Solstice, đơn sắc Be Vietnam Pro.</p>
+      </div>
+      <div class="footer-links">
+        <a href="design-prototype-desktop.html">Trang chủ Desktop</a>
+        <a href="design-prototype-mobile.html">Giao diện Mobile 390px</a>
+        <a href="../../assets/preview-gallery.html">Kho tư liệu chính chủ</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modalBox" class="lightbox" hidden onclick="if(event.target===this) this.hidden=true">
+    <div class="lightbox-inner">
+      <img id="modalImg" src="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" alt="Xem phóng to mẫu Story 9:16" />
+      <div class="story-actions" style="margin-top: var(--space-sm);">
+        <span id="modalCap" class="photo-caption">Mẫu 01</span>
+        <button type="button" class="btn--secondary" onclick="document.getElementById('modalBox').hidden = true">Đóng khung xem</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let uploadedImg = null;
+    let showStoryChrome = true;
+    let studioLang = 'vi';
+
+    function toggleStoryFrame() {
+      showStoryChrome = !showStoryChrome;
+      document.querySelectorAll('[data-story-chrome]').forEach(el => {
+        el.hidden = !showStoryChrome;
+      });
+      const btn = document.getElementById('storyFrameToggle');
+      if (studioLang === 'vi') {
+        btn.textContent = showStoryChrome ? 'Đang bật khung xem thử Story' : 'Bật khung xem thử Story';
+      } else {
+        btn.textContent = showStoryChrome ? 'Story preview overlay on' : 'Show Story preview overlay';
+      }
+    }
+
+    function openModal(src, cap) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalCap').textContent = cap;
+      document.getElementById('modalBox').hidden = false;
+    }
+
+    function syncDeliverables() {
+      const name = document.getElementById('guestName').value.trim() || 'Nguyễn Minh Quân';
+      document.getElementById('cardOwner').textContent = name;
+      document.getElementById('ticketOwner').textContent = name;
+    }
+
+    function handleSelfieUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById('uploadText').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          uploadedImg = img;
+          renderLiveCanvas();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function runGenerationAnimation() {
+      const box = document.getElementById('genStatus');
+      const stepsVi = [
+        'Bước 1/3: Đang cân chỉnh khung chân dung và ánh sáng vàng cung đình...',
+        'Bước 2/3: Đang dựng hoa văn Triều Nguyễn và khung viền khổ 1080×1920...',
+        'Bước 3/3: Đã đóng dấu triện son hoàn tất. Bạn có thể bấm Tải bản cá nhân 1080×1920.'
+      ];
+      const stepsEn = [
+        'Step 1/3: Aligning portrait medallion and warm imperial tone...',
+        'Step 2/3: Rendering 1080×1920 Solstice gold rules and typography...',
+        'Step 3/3: Cinnabar seal applied. Click Download custom 1080×1920 to save.'
+      ];
+      const seq = studioLang === 'vi' ? stepsVi : stepsEn;
+      box.textContent = seq[0];
+      setTimeout(() => { box.textContent = seq[1]; }, 650);
+      setTimeout(() => {
+        renderLiveCanvas();
+        box.textContent = seq[2];
+      }, 1350);
+    }
+
+    function renderLiveCanvas() {
+      const canvas = document.getElementById('liveCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+      const name = document.getElementById('guestName').value.trim() || 'Nguyễn Minh Quân';
+      const styleKey = document.getElementById('attireStyle').value;
+      const sealLabel = document.getElementById('sealText').value;
+
+      const palette = {
+        nhatbinh: { bg1: '#3D2218', bg2: '#1F130E', accent: '#BF3D2A', title: 'NHẬT BÌNH HOÀNG CUNG', sub: 'MẪU 01 · CỔ PHỤC NỮ TRIỀU NGUYỄN' },
+        aotac: { bg1: '#233229', bg2: '#131A16', accent: '#B33524', title: 'LONG BÀO CỔNG THÀNH', sub: 'MẪU 02 · CỔ PHỤC NAM TRIỀU NGUYỄN' },
+        kieuson: { bg1: '#362719', bg2: '#1A140F', accent: '#BF3D2A', title: 'KIỆU SON HOÀNG THÀNH', sub: 'MẪU 03 · BỐI CẢNH ĐẠI NỘI THẬT' }
+      }[styleKey];
+
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, palette.bg1);
+      grad.addColorStop(1, palette.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle architectural diamond lattice in gold
+      ctx.strokeStyle = 'rgba(200, 164, 100, 0.08)';
+      ctx.lineWidth = 2;
+      for (let y = 0; y < H; y += 120) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+
+      // Solstice double gold border
+      ctx.strokeStyle = '#C8A464';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(40, 40, W - 80, H - 80);
+      ctx.strokeStyle = 'rgba(200, 164, 100, 0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(56, 56, W - 112, H - 112);
+
+      // Header text
+      ctx.fillStyle = '#E8D19E';
+      ctx.textAlign = 'center';
+      ctx.font = '700 24px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('CỐ ĐÔ HUẾ · TRIỀU NGUYỄN · 1802–1945', W / 2, 128);
+      ctx.font = '500 20px "Be Vietnam Pro", sans-serif';
+      ctx.fillStyle = 'rgba(246, 241, 233, 0.78)';
+      ctx.fillText('ẤN PHẨM CỔ PHỤC LASOONG HUE', W / 2, 168);
+
+      // Center ornate portrait window
+      const px = 150, py = 250, pw = 780, ph = 1100;
+      ctx.fillStyle = '#2B1F19';
+      ctx.fillRect(px, py, pw, ph);
+
+      if (uploadedImg) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(px, py, pw, ph);
+        ctx.clip();
+        const scale = Math.max(pw / uploadedImg.width, ph / uploadedImg.height);
+        const dw = uploadedImg.width * scale;
+        const dh = uploadedImg.height * scale;
+        ctx.drawImage(uploadedImg, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = 'rgba(246, 241, 233, 0.85)';
+        ctx.font = '700 34px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('KHUNG ẢNH SELFIE CỦA BẠN', W / 2, py + ph / 2 - 20);
+        ctx.font = '400 24px "Be Vietnam Pro", sans-serif';
+        ctx.fillStyle = '#E8D19E';
+        ctx.fillText('Nhấn nút "Chọn ảnh từ máy" bên trái để ghép mặt thật', W / 2, py + ph / 2 + 30);
+      }
+
+      ctx.strokeStyle = '#C8A464';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(px, py, pw, ph);
+
+      // Bottom typography
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#E8D19E';
+      ctx.font = '700 24px "Be Vietnam Pro", sans-serif';
+      ctx.fillText(palette.sub, 86, 1525);
+
+      ctx.fillStyle = '#F6F1E9';
+      ctx.font = '800 50px "Be Vietnam Pro", sans-serif';
+      ctx.fillText(palette.title, 86, 1595);
+
+      ctx.strokeStyle = '#C8A464';
+      ctx.beginPath();
+      ctx.moveTo(86, 1625);
+      ctx.lineTo(480, 1625);
+      ctx.stroke();
+
+      ctx.font = '600 28px "Be Vietnam Pro", sans-serif';
+      ctx.fillStyle = '#F6F1E9';
+      ctx.fillText('Chân dung: ' + name, 86, 1682);
+
+      ctx.font = '400 22px "Be Vietnam Pro", sans-serif';
+      ctx.fillStyle = 'rgba(246, 241, 233, 0.78)';
+      ctx.fillText('Mã thẻ ưu đãi: LS-HUE-VIP-0819 · hue.lasoong.com', 86, 1732);
+
+      // Cinnabar red seal at bottom-right
+      ctx.save();
+      ctx.translate(W - 180, 1660);
+      ctx.rotate(-0.07);
+      ctx.fillStyle = palette.accent;
+      ctx.fillRect(-82, -82, 164, 164);
+      ctx.strokeStyle = '#F6F1E9';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(-72, -72, 144, 144);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#F6F1E9';
+      ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
+      ctx.fillText(sealLabel, 0, -14);
+      ctx.font = '700 17px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('TRIỆN SON', 0, 22);
+      ctx.fillText('LASOONG', 0, 48);
+      ctx.restore();
+    }
+
+    function downloadCustomPng() {
+      const canvas = document.getElementById('liveCanvas');
+      const link = document.createElement('a');
+      link.download = 'cophuc-trieu-nguyen-1080x1920.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    const STUDIO_I18N = {
+      vi: {
+        brand: 'LaSoong Studio Cổ Phục',
+        navHome: 'Về trang chủ',
+        navSamples: 'Bộ ba mẫu 1080×1920',
+        navTry: 'Thử tải selfie',
+        navPerks: 'Thẻ ưu đãi và mã thưởng',
+        navBtn: 'Thử ngay',
+        hTitle: 'Bộ ba Cổ phục AI 19.000đ',
+        hLead: 'Nhận ba ảnh Story 1080×1920 đóng triện son và thẻ ưu đãi.',
+        toggleOn: 'Đang bật khung xem thử Story',
+        hCta: 'Thử tải selfie ngay',
+        m1Title: 'Nhật Bình Hoàng Cung (1080×1920)',
+        m2Title: 'Long Bào Cổng Thành (1080×1920)',
+        m3Title: 'Kiệu Son Hoàng Thành (1080×1920)',
+        dlLabel: 'Tải ảnh PNG',
+        tryTitle: 'Thử tải ảnh chân dung và đóng dấu triện son',
+        tryLead: 'Chọn ảnh từ máy của bạn để tạo bản xem trước khổ 1080×1920 với tên và con dấu riêng ngay trên trình duyệt.',
+        lblUpload: '1. Chọn ảnh chân dung (JPG hoặc PNG)',
+        upHint: 'Nhấn vào đây để chọn ảnh từ máy',
+        lblName: '2. Họ tên khắc trên ảnh và Thẻ Đặc quyền',
+        lblStyle: '3. Bộ sưu tập cổ phục Triều Nguyễn',
+        lblSeal: '4. Nội dung con dấu triện son',
+        genBtn: 'Tạo bản xem thử đóng triện',
+        dlCustom: 'Tải bản cá nhân 1080×1920',
+        specTitle: 'Thông số gói 19.000đ khi vận hành',
+        pkTitle: 'Hai quyền lợi đi kèm đồng bộ theo tên khách hàng',
+        pkLead: 'Thẻ đặc quyền và mã dự thưởng được cấp ngay sau thanh toán 19.000đ để khách dùng trực tiếp khi đặt chân tới Đại Nội.',
+        card1H: 'Thẻ Đặc quyền Huế điện tử (tổng ưu đãi trên 150.000đ)',
+        card2H: 'Phiếu dự thưởng hệ sinh thái LaSoong',
+        backTickets: 'Đặt kèm vé vào cổng 200.000đ'
+      },
+      en: {
+        brand: 'LaSoong Royal Costume Studio',
+        navHome: 'Back to storefront',
+        navSamples: 'Three 1080×1920 samples',
+        navTry: 'Test your selfie',
+        navPerks: 'Privilege card and draw',
+        navBtn: 'Try now',
+        hTitle: 'Nguyen Dynasty AI Portrait Trio for 19,000 VND',
+        hLead: 'Upload one selfie to generate three 1080×1920 Story prints in Nhat Binh and Ao Tac attire, sealed with cinnabar stamp and Hue discounts.',
+        toggleOn: 'Story preview overlay on',
+        hCta: 'Try selfie upload now',
+        m1Title: 'Nhat Binh Court Robe (1080×1920)',
+        m2Title: 'Citadel Gate Long Bao (1080×1920)',
+        m3Title: 'Imperial Palanquin (1080×1920)',
+        dlLabel: 'Download PNG',
+        tryTitle: 'Upload a portrait and test the cinnabar seal',
+        tryLead: 'Select a photo from your device to render a downloadable 1080×1920 frame locally without server upload.',
+        lblUpload: '1. Choose a portrait photo (JPG or PNG)',
+        upHint: 'Click here to select an image from your device',
+        lblName: '2. Name printed on portrait and Privilege Card',
+        lblStyle: '3. Nguyen Dynasty costume series',
+        lblSeal: '4. Cinnabar seal inscription',
+        genBtn: 'Render stamped preview',
+        dlCustom: 'Download custom 1080×1920',
+        specTitle: 'Production unit economics (19,000 VND SKU)',
+        pkTitle: 'Two bundled perks synced to guest name',
+        pkLead: 'Both the privilege card and prize draw ticket unlock immediately for on-site redemption inside Hue Citadel.',
+        card1H: 'Digital Hue Privilege Card (over 150,000 VND value)',
+        card2H: 'LaSoong Ecosystem Lucky Draw Pass',
+        backTickets: 'Add alongside 200,000 VND gate ticket'
+      }
+    };
+
+    function setStudioLang(lang, btn) {
+      studioLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (STUDIO_I18N[lang][k]) el.textContent = STUDIO_I18N[lang][k];
+      });
+    }
+
+    renderLiveCanvas();
+  </script>
+</body>
+</html>

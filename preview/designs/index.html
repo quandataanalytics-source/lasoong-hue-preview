@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaSoong Gian Hàng Huế — Trình xem Darkroom Cinema &amp; Figma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", ui-sans-serif, sans-serif;
+      background: #141210;
+      color: #EDE7DC;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .viewer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 24px;
+      background: #141210;
+      border-bottom: 1px solid #C89B54;
+      flex-shrink: 0;
+    }
+    .viewer-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      color: #EDE7DC;
+    }
+    .viewer-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .v-tab {
+      border: 1px solid #332E29;
+      background: #1C1916;
+      color: #B8AFA2;
+      padding: 8px 14px;
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .v-tab:hover { border-color: #C89B54; color: #EDE7DC; }
+    .v-tab.is-active {
+      background: #C89B54;
+      border-color: #C89B54;
+      color: #141210;
+      font-weight: 600;
+    }
+    .viewer-frame { flex: 1; width: 100%; border: 0; background: #141210; }
+  </style>
+</head>
+<body>
+  <header class="viewer-bar">
+    <div class="viewer-title">LASOONG HUẾ · DARKROOM CINEMA</div>
+    <nav class="viewer-tabs" aria-label="Prototype switcher">
+      <button type="button" class="v-tab is-active" onclick="openTab('design-prototype-desktop.html', this)">1. Trang chủ Darkroom Cinema (Video + Scroll Craft + Modal 19k)</button>
+      <button type="button" class="v-tab" onclick="openTab('design-prototype-mobile.html', this)">2. Giao diện Mobile 390px</button>
+      <button type="button" class="v-tab" onclick="openTab('figma-gallery.html', this)">3. Ảnh kết xuất từ Figma (6 Artboard)</button>
+      <button type="button" class="v-tab" onclick="openTab('../../assets/preview-gallery.html', this)">4. Kho tư liệu Drive chính chủ</button>
+    </nav>
+  </header>
+  <iframe id="viewer" class="viewer-frame" src="design-prototype-desktop.html" title="Prototype Viewer"></iframe>
+  <script>
+    function openTab(src, btn) {
+      document.querySelectorAll('.v-tab').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('viewer').src = src;
+    }
+  </script>
+</body>
+</html>

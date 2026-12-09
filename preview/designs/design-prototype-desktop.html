@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaSoong · Cố đô Huế — Khám phá di sản Triều Nguyễn và trải nghiệm Hoàng cung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./darkroom-cinema.css" />
+  <script>document.documentElement.classList.add('js-motion');</script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="#hero" class="wordmark" style="letter-spacing: 0.04em;">LaSoong · Cố đô Huế</a>
+      <ul class="nav-links">
+        <li><a href="#heritage-story" data-i18n="navStory">Câu chuyện di sản</a></li>
+        <li><a href="#quiz-hue" data-i18n="navQuiz">Khám phá gu Huế</a></li>
+        <li><a href="#ai-cophuc" data-i18n="navCostume">Cổ phục Triều Nguyễn</a></li>
+        <li><a href="#experiences" data-i18n="navExp">Không gian Hoàng cung</a></li>
+        <li><a href="#tickets" data-i18n="navTickets">Lên lịch &amp; Vé</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" onclick="setLang('vi', this)">VI</button>
+          <button type="button" class="lang-btn" onclick="setLang('en', this)">EN</button>
+        </div>
+        <a href="#tickets" class="btn-outline btn-sm" data-i18n="navCta">Lên lịch đi Huế</a>
+      </div>
+    </div>
+  </header>
+  <div class="scroll-progress-track" aria-hidden="true"><div id="scrollProgressBar" class="scroll-progress-bar"></div></div>
+
+  <main>
+    <!-- CHƯƠNG 1: HERO ĐIỆN ẢNH VĂN HOÁ ĐẶT LÊN TRƯỚC -->
+    <section id="hero" class="hero-cinema">
+      <video id="heroVideo" class="hero-video-bg" autoplay muted loop playsinline poster="../../assets/nano-banana/backgrounds/scroll-hoang-cung-colonnade.png" src="../../assets/official-hue/videos/da-yen-dem-hoang-cung.mp4"></video>
+      <div class="hero-scrim"></div>
+
+      <div class="container hero-foreground">
+        <div class="hero-controls-strip">
+          <button type="button" id="sceneDaYenBtn" class="btn-pill-dark is-active" onclick="switchHeroScene('dayen')" data-i18n="scDayen">Cảnh 01: Dạ Yến Đêm Hoàng Cung</button>
+          <button type="button" id="sceneFlyBtn" class="btn-pill-dark" onclick="switchHeroScene('flycam')" data-i18n="scFly">Cảnh 02: Hoàng Thành Huế từ trên cao</button>
+          <button type="button" id="heroVideoToggle" class="btn-pill-dark" onclick="toggleHeroVideo()" data-i18n="vidPause">Tạm dừng video</button>
+          <button type="button" id="heroAudioBtn" class="btn-pill-dark" onclick="toggleCourtAudio()" data-i18n="audBtnOff">Nghe Nhã nhạc Cung đình (NSND Bạch Hạc)</button>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <h1 class="hero-h1" data-i18n="heroTitle">Cố đô Huế —<br />Một đêm trong Hoàng cung</h1>
+
+          <div class="hero-action-panel">
+            <p data-i18n="heroDesc">
+              Hơn hai trăm năm sau ngày dựng Kinh thành, tiếng Nhã nhạc vẫn vang lên dưới mái ngói lưu ly và những bức tường son rêu phong bên dòng sông Hương. Hãy chậm lại một nhịp để chạm vào ký ức Triều Nguyễn trước khi lên đường.
+            </p>
+            <div class="cta-row">
+              <a href="#heritage-story" class="btn-gold">
+                <span data-i18n="heroCta1">Khám phá câu chuyện Cố đô</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+              </a>
+              <button type="button" class="btn-cinnabar" onclick="openFlowModal(1)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" stroke="currentColor" stroke-width="1.6"/><path d="M9 9h6v6H9z" fill="currentColor"/></svg>
+                <span data-i18n="heroCta2">Thử hoá thân Cổ phục (0đ)</span>
+              </button>
+            </div>
+            <div class="micro-trust" data-i18n="heroTrust">
+              Tư liệu văn hoá chính chủ từ Trung tâm Bảo tồn Di tích Cố đô Huế · Đồng hành trải nghiệm cùng LaSoong.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 2: BIÊN NIÊN SỬ 143 NĂM TRIỀU NGUYỄN & "BẠN CÓ BIẾT?" -->
+    <section id="heritage-story" class="sec-well sec-ambient-gold">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker-gold" data-i18n="stKicker">Chương 01 · Ký ức Kinh thành</span>
+            <h2 class="sec-h2" data-i18n="stTitle">Biên niên sử 143 năm Triều Nguyễn qua ba lớp di sản</h2>
+          </div>
+          <p class="sec-lead" data-i18n="stLead">
+            Huế không chỉ là những bức tường thành rêu phong — mỗi viên ngói, khúc nhạc và vạt áo nơi đây đều tuân theo một hệ quy chiếu vũ trụ quan phương Đông chặt chẽ.
+          </p>
+        </div>
+
+        <div class="chronicle-grid">
+          <article class="chronicle-card" data-reveal>
+            <div class="photo-frame-fx" data-curtain onclick="openZoom('../../assets/hue-photos/01-dai-noi/ngo-mon-01.jpg', '1802–1833 · Ngọ Môn Đại Nội Huế nhìn từ cầu Trung Đạo')">
+              <img src="../../assets/hue-photos/01-dai-noi/ngo-mon-01.jpg" alt="Ngọ Môn Đại Nội Huế nhìn từ cầu Trung Đạo" />
+              <span class="fx-zoom-hint">Xem cận cảnh</span>
+            </div>
+            <div class="chronicle-body">
+              <span class="chronicle-era">1802 – 1833 · Phong thuỷ Kinh thành</span>
+              <h3 class="why-card-title">Trục Ngự Bình – sông Hương và năm lối đi Ngọ Môn</h3>
+              <p class="why-card-desc">Kinh thành được hoạch định lấy núi Ngự Bình làm tiền án, dòng Hương làm minh đường. Năm cửa Ngọ Môn phân chia rành mạch lối đi của Hoàng đế, quan văn võ và binh lính theo lễ nghi.</p>
+            </div>
+          </article>
+
+          <article class="chronicle-card" data-reveal data-delay="1">
+            <div class="photo-frame-fx" data-curtain onclick="openZoom('../../assets/hue-photos/04-van-hoa-nghe-thuat/nha-nhac-01.jpg', '1826 · Biểu diễn Nhã nhạc Cung đình Huế')">
+              <img src="../../assets/hue-photos/04-van-hoa-nghe-thuat/nha-nhac-01.jpg" alt="Biểu diễn Nhã nhạc Cung đình Huế" />
+              <span class="fx-zoom-hint">Xem cận cảnh</span>
+            </div>
+            <div class="chronicle-body">
+              <span class="chronicle-era">1826 · Nhà hát Duyệt Thị Đường</span>
+              <h3 class="why-card-title">Nhã nhạc Cung đình — Di sản phi vật thể UNESCO</h3>
+              <p class="why-card-desc">Xây dựng từ năm Minh Mạng thứ 7, Duyệt Thị Đường là nhà hát hoàng gia cổ nhất còn nguyên vẹn tại Việt Nam, nơi âm nhạc gắn với nghi lễ giao hoà đất trời.</p>
+            </div>
+          </article>
+
+          <article class="chronicle-card" data-reveal data-delay="2">
+            <div class="photo-frame-fx" data-curtain onclick="openZoom('../../assets/hue-photos/04-van-hoa-nghe-thuat/bao-tang-co-vat-01.jpg', '1802–1945 · Bảo tàng Cổ vật Cung đình Huế')">
+              <img src="../../assets/hue-photos/04-van-hoa-nghe-thuat/bao-tang-co-vat-01.jpg" alt="Bảo tàng Cổ vật Cung đình Huế" />
+              <span class="fx-zoom-hint">Xem cận cảnh</span>
+            </div>
+            <div class="chronicle-body">
+              <span class="chronicle-era">1802 – 1945 · Mỹ thuật &amp; Cổ phục</span>
+              <h3 class="why-card-title">Ngũ sắc Nhật Bình và quy chuẩn đồ thêu cung đình</h3>
+              <p class="why-card-desc">Năm dải màu trên cổ và tay áo Nhật Bình tượng trưng cho Ngũ hành tương sinh; hoa văn phượng múa, liên hoa đều do phủ Nội Vụ giám chế tinh xảo bằng chỉ tơ vàng.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-tab Trivia: Bạn có biết? -->
+        <div class="curiosity-box">
+          <span class="kicker-gold" style="margin-bottom:12px;">Chuyện ít người để ý khi bước qua Ngọ Môn</span>
+          <div class="curiosity-tabs" role="tablist">
+            <button type="button" class="btn-pill-dark is-active" onclick="pickTrivia(0, this)">Mái ngói Hoàng lưu ly &amp; Thanh lưu ly</button>
+            <button type="button" class="btn-pill-dark" onclick="pickTrivia(1, this)">162 bức phù điêu trên Cửu Đỉnh</button>
+            <button type="button" class="btn-pill-dark" onclick="pickTrivia(2, this)">Ngự uyển trong Thần Kinh Nhị Thập Cảnh</button>
+            <button type="button" class="btn-pill-dark" onclick="pickTrivia(3, this)">Nghệ thuật tạo hình Nem Công Chả Phượng</button>
+          </div>
+          <div id="triviaContent">
+            <h3 style="margin:0 0 8px; font-size:20px; font-weight:500;">Vì sao lầu Ngũ Phụng mang hai sắc ngói vàng và xanh?</h3>
+            <p class="sec-lead" style="font-size:15px;">
+              Tầng trên trung tâm của Lầu Ngũ Phụng lợp ngói Hoàng lưu ly màu vàng rực — sắc màu dành riêng cho Hoàng đế, trong khi hai cánh tả hữu lợp ngói Thanh lưu ly xanh biếc tạo thế cân bằng âm dương và hài hoà cùng bầu trời cố đô.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 3: TRẮC NGHIỆM CX 30 GIÂY — BẠN THUỘC PHONG VỊ HUẾ NÀO? -->
+    <section id="quiz-hue" class="sec-ground sec-backdrop">
+      <div class="sec-bg-media sec-bg-colonnade" data-bg-parallax aria-hidden="true"></div>
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker-gold" data-i18n="qzKicker">Chương 02 · Trắc nghiệm 30 giây</span>
+            <h2 class="sec-h2" data-i18n="qzTitle">Nếu có một ngày ở Cố đô, bạn thuộc phong vị nào?</h2>
+          </div>
+          <p class="sec-lead" data-i18n="qzLead">
+            Chọn nhanh ba sở thích bên dưới để khám phá góc Huế hợp gu nhất, gợi ý trang phục Triều Nguyễn và khung giờ vàng ít đông người.
+          </p>
+        </div>
+
+        <div class="quiz-panel" data-reveal>
+          <div class="quiz-grid">
+            <div>
+              <div class="quiz-q">
+                <div class="quiz-q-title">1. Thời khắc nào khiến bạn thấy rung động nhất khi du lịch?</div>
+                <div class="quiz-opts" id="q1">
+                  <button type="button" class="btn-pill-dark is-active" onclick="setQuiz(1, 'night', this)">Hoàng thành lên đèn, nghe nhạc cổ truyền</button>
+                  <button type="button" class="btn-pill-dark" onclick="setQuiz(1, 'garden', this)">Sáng sớm yên tĩnh bên hồ sen &amp; tách trà</button>
+                  <button type="button" class="btn-pill-dark" onclick="setQuiz(1, 'arch', this)">Đứng trước công trình kiến trúc đá rêu phong</button>
+                </div>
+              </div>
+
+              <div class="quiz-q">
+                <div class="quiz-q-title">2. Điều bạn muốn mang về nhất sau một chuyến đi?</div>
+                <div class="quiz-opts" id="q2">
+                  <button type="button" class="btn-pill-dark is-active" onclick="setQuiz(2, 'story', this)">Bộ ảnh chân dung có chiều sâu văn hoá để lưu giữ</button>
+                  <button type="button" class="btn-pill-dark" onclick="setQuiz(2, 'taste', this)">Trải nghiệm ẩm thực &amp; trà cung đình tinh tế</button>
+                  <button type="button" class="btn-pill-dark" onclick="setQuiz(2, 'craft', this)">Quà thủ công mỹ nghệ tinh xảo &amp; kỷ vật chạm NFC</button>
+                </div>
+              </div>
+
+              <div class="quiz-q" style="margin-bottom:0;">
+                <div class="quiz-q-title">3. Bạn đi Huế cùng ai trong hành trình sắp tới?</div>
+                <div class="quiz-opts" id="q3">
+                  <button type="button" class="btn-pill-dark is-active" onclick="setQuiz(3, 'couple', this)">Người thương hoặc nhóm bạn thân thích chụp hình</button>
+                  <button type="button" class="btn-pill-dark" onclick="setQuiz(3, 'family', this)">Gia đình nhiều thế hệ muốn đi nhẹ nhàng</button>
+                  <button type="button" class="btn-pill-dark" onclick="setQuiz(3, 'solo', this)">Một mình chậm rãi khám phá lịch sử</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-result-card">
+              <span class="kicker-gold" style="margin-bottom:0;">Phong vị gợi ý dành riêng cho bạn</span>
+              <h3 id="quizPersonaTitle" style="margin:0; font-size:24px; font-weight:400; color:var(--ink-1);">Người thưởng ngoạn Đêm Hoàng cung &amp; Nhã nhạc</h3>
+              <p id="quizPersonaDesc" style="margin:0; font-size:14.5px; color:var(--ink-2);">
+                Bạn phù hợp với nhịp chiều muộn và tối: dạo Đại Nội lúc nắng dịu, ngồi Duyệt Thị Đường nghe Nhã nhạc UNESCO rồi dùng Dạ Yến dưới đèn lồng Hoàng Thành.
+              </p>
+              <div class="val-list" style="margin-bottom:6px;">
+                <div class="val-row" style="padding-block:10px;">
+                  <div><strong>Cổ phục hợp phong vị</strong></div>
+                  <span id="quizCostume" class="val-tag">Nhật Bình · Kiệu Son</span>
+                </div>
+                <div class="val-row" style="padding-block:10px;">
+                  <div><strong>Tuyến điểm nên chọn</strong></div>
+                  <span id="quizRoute" class="val-tag">Đại Nội + Duyệt Thị Đường</span>
+                </div>
+              </div>
+              <div class="cta-row">
+                <button type="button" class="btn-gold btn-sm" onclick="openFlowModal(1)">Thử khuôn mặt vào bộ Cổ phục này (0đ)</button>
+                <a href="#monuments" class="btn-outline btn-sm">Xem bản đồ di tích</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 4: SO SÁNH THỰC TẾ — CHỤP THƯỜNG VS GÓI TRẢI NGHIỆM CỔ PHỤC 19.000Đ -->
+    <section id="ai-cophuc" class="sec-well sec-backdrop">
+      <div class="sec-bg-media sec-bg-duyetthi" data-bg-parallax aria-hidden="true"></div>
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker-gold" data-i18n="cpKicker">Chương 03 · Trải nghiệm Cổ phục AI</span>
+            <h2 class="sec-h2" data-i18n="cpTitle">Từ bức ảnh du lịch thông thường đến kỷ vật Triều Nguyễn</h2>
+          </div>
+          <p class="sec-lead" data-i18n="cpLead">
+            Ngay cả khi bạn đang ở Hà Nội hay TP.HCM chưa từng đi Huế, bạn vẫn có thể tải 1 ảnh selfie để xem thử mình trong áo Nhật Bình hoặc Long Bào hoàn toàn miễn phí — chỉ mở khoá 19.000đ khi thực sự ưng ý.
+          </p>
+        </div>
+
+        <div class="compare-real-grid">
+          <!-- Cột Trái: Thực tế khi đi du lịch chụp ảnh thường -->
+          <div class="compare-col-everyday">
+            <span class="kicker-gold" style="color:var(--ink-muted); margin-bottom:0;">Cách thông thường</span>
+            <h3 style="margin:0; font-size:20px; font-weight:500;">Chụp ảnh du lịch bằng điện thoại</h3>
+            <img class="everyday-photo" src="../../assets/official-hue/thieu-phuong/thuong-tra-thieu-phuong.png" alt="Du khách mặc trang phục thường ngày tại Vườn Thiệu Phương" />
+            <div class="val-list" style="margin-bottom:0;">
+              <div class="val-row" style="padding-block:10px;">
+                <div><strong>Trang phục dạo phố thường ngày</strong><small>Áo khoác, đồ du lịch tiện lợi nhưng chưa thể hiện được thần thái áo Nhật Bình hay Long Bào Triều Nguyễn.</small></div>
+              </div>
+              <div class="val-row" style="padding-block:10px;">
+                <div><strong>Ảnh ngang đơn lẻ, thiếu điểm nhấn đăng Story</strong><small>Chưa có khung mỹ thuật hay dấu triện son kỷ niệm mang dấu ấn Cố đô Huế.</small></div>
+              </div>
+              <div class="val-row" style="padding-block:10px; border-bottom:0;">
+                <div><strong>Chi phí lẻ nếu thuê chụp tại điểm</strong><small>Thuê trang phục + chụp trực tiếp tại Hoàng cung thường tốn thêm thời gian thay đồ và phí lẻ theo bộ.</small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột Phải: Trọn bộ giá trị của Gói 19.000đ -->
+          <div class="compare-col-royal">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <span class="kicker-gold" style="margin-bottom:4px;">Trọn bộ Gói Trải nghiệm 19.000đ trên LaSoong</span>
+                <h3 style="margin:0; font-size:22px; font-weight:500;">Xem thử miễn phí 0đ · Hài lòng mới mở khoá HD</h3>
+              </div>
+              <div class="ba-controls" style="margin-bottom:0;">
+                <button type="button" class="btn-pill-dark is-active" onclick="pickRoyalSample(0, this)">Nhật Bình</button>
+                <button type="button" class="btn-pill-dark" onclick="pickRoyalSample(1, this)">Long Bào</button>
+                <button type="button" class="btn-pill-dark" onclick="pickRoyalSample(2, this)">Kiệu Son</button>
+              </div>
+            </div>
+
+            <div class="royal-split-view">
+              <div>
+                <div id="royalTiltWrap" class="royal-tilt-wrap">
+                  <div id="royalTiltCard" class="royal-tilt-card" onclick="openZoom(document.getElementById('royalHeroSample').src, document.getElementById('royalSampleCaption').textContent)">
+                    <img id="royalHeroSample" class="royal-main-story" src="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" alt="Mẫu thành phẩm 1080x1920 Nhật Bình Hoàng Cung" />
+                    <div class="royal-glare"></div>
+                  </div>
+                </div>
+                <div id="royalSampleCaption" class="micro-trust" style="margin-top:8px;">Bản 01: Nhật Bình Hoàng Cung · Rê chuột nghiêng 3D &amp; bấm phóng to</div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="val-list" style="margin-bottom:0;">
+                  <div class="val-row" style="padding-block:11px;">
+                    <div>
+                      <strong>1. Bộ 3 ảnh chân dung AI mặc Nhật Bình &amp; Long Bào</strong>
+                      <small>Thay hẳn trang phục sang cổ phục Triều Nguyễn chuẩn lễ nghi, bối cảnh thật Đại Nội kèm con dấu triện son độ phân giải 1080×1920.</small>
+                    </div>
+                    <span class="val-tag">3 bản HD</span>
+                  </div>
+                  <div class="val-row" style="padding-block:11px;">
+                    <div>
+                      <strong>2. Thẻ Đặc quyền Huế điện tử giảm giá tại điểm</strong>
+                      <small>Giảm 15% khi bạn muốn thuê mặc cổ phục thật tại Hữu Vu, ưu đãi thưởng trà Vườn Thiệu Phương và quà La’art tại Phủ Nội Vụ.</small>
+                    </div>
+                    <span class="val-tag">&gt;150.000đ</span>
+                  </div>
+                  <div class="val-row" style="padding-block:11px;">
+                    <div>
+                      <strong>3. 01 Mã quay thưởng hệ sinh thái LaSoong</strong>
+                      <small>Cơ hội nhận cặp vé Tour Đêm Hoàng Cung và vé Concert Thanh Xuân / quà tặng Hoa hậu Việt Nam.</small>
+                    </div>
+                    <span class="val-tag">Đi kèm</span>
+                  </div>
+                </div>
+
+                <div class="cta-row">
+                  <button type="button" class="btn-cinnabar" onclick="openFlowModal(1)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" stroke="currentColor" stroke-width="1.6"/><path d="M9 9h6v6H9z" fill="currentColor"/></svg>
+                    <span>Thử ghép mặt miễn phí (0đ)</span>
+                  </button>
+                  <button type="button" class="btn-outline" onclick="openFlowModal(2)">Xem màn mở khoá 19.000đ</button>
+                </div>
+                <div class="micro-trust">
+                  Bấm từng ảnh để xem kích thước thật · Không yêu cầu mua trước khi xem bản thử khuôn mặt.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 5: SCROLL CRAFT PINNED CINEMA — SÁU KHÔNG GIAN HOÀNG CUNG -->
+    <section id="experiences" class="sec-ground sec-ambient-stage">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker-gold" data-i18n="expKicker">Chương 04 · Không gian sống động tại Huế</span>
+            <h2 class="sec-h2" data-i18n="expTitle">Cuộn để đi qua sáu trải nghiệm Hoàng cung chính chủ</h2>
+          </div>
+          <p class="sec-lead" data-i18n="expLead">
+            Từ ẩm thực Dạ Yến trong hoàng thành lên đèn đến du thuyền điện tĩnh lặng trên sông Hương — khung hình bên trái tự chuyển cảnh theo nhịp đọc của bạn.
+          </p>
+        </div>
+
+        <div class="scroll-cinema-grid">
+          <div class="pinned-stage">
+            <div class="pinned-media-frame">
+              <video id="pinnedVid" autoplay muted loop playsinline src="../../assets/official-hue/videos/da-yen-dem-hoang-cung.mp4" poster="../../assets/official-hue/da-yen/nem-cong-cha-phuong.jpg"></video>
+              <img id="pinnedImg" src="../../assets/official-hue/duyet-thi-duong/mua-cung-dinh.png" alt="Trải nghiệm Hoàng cung Huế" hidden />
+            </div>
+            <div class="pinned-caption-bar">
+              <span id="pinnedCaption">01 / Dạ Yến Hoàng Cung — đoạn phim tư liệu quay trực tiếp tại Hoàng Thành Huế.</span>
+              <a href="#tickets" class="btn-outline btn-sm">Xem biểu phí &amp; lịch</a>
+            </div>
+          </div>
+
+          <div class="chapter-list">
+            <article class="chapter-card is-active" data-exp="0" onclick="activateChapter(0)">
+              <span class="chapter-num">01 / Dạ Yến Hoàng Cung</span>
+              <h3>Ẩm thực cung đình về đêm dưới ánh đèn Hoàng Thành</h3>
+              <p>Tái hiện thực đơn ngự thiện gồm Nem Công Chả Phượng, Cơm muối Cung đình và Chè Long nhãn hạt sen trong không gian Đại Nội tĩnh mịch sau giờ đóng cửa.</p>
+              <div class="chapter-meta">Khung giờ: 18:30 – 21:00 · Phục vụ theo lịch đặt trước</div>
+            </article>
+
+            <article class="chapter-card" data-exp="1" onclick="activateChapter(1)">
+              <span class="chapter-num">02 / Nhà hát Duyệt Thị Đường</span>
+              <h3>Thưởng thức Nhã nhạc Cung đình UNESCO trong khán phòng 200 tuổi</h3>
+              <p>Những làn điệu Đại nhạc, Tiểu nhạc và vũ khúc Lân Mẫu Xuất Lân Nhi vang lên dưới những hàng cột sơn son thếp vàng cổ kính nhất Kinh thành.</p>
+              <div class="chapter-meta">Hai suất mỗi ngày: 10:00 và 15:00 · Giá vé niêm yết 200.000đ</div>
+            </article>
+
+            <article class="chapter-card" data-exp="2" onclick="activateChapter(2)">
+              <span class="chapter-num">03 / Thuyền Điện Sông Hương</span>
+              <h3>Nghe gió sông Hương lướt êm không tiếng động cơ</h3>
+              <p>Hành trình từ bến Toà Khâm men theo bờ Nam ngắm cầu Trường Tiền và chùa Thiên Mụ vào lúc hoàng hôn, hoàn toàn yên tĩnh không khói xăng.</p>
+              <div class="chapter-meta">Khung giờ: Chuyến chiều tà &amp; tối</div>
+            </article>
+
+            <article class="chapter-card" data-exp="3" onclick="activateChapter(3)">
+              <span class="chapter-num">04 / Không gian Cổ phục Hữu Vu</span>
+              <h3>Khoác áo Nhật Bình, Áo Tấc thật giữa hành lang Điện Cần Chánh</h3>
+              <p>Khách sở hữu Thẻ Đặc quyền trong gói 19.000đ được giảm ngay 15% khi thuê phục trang và chụp ảnh thực tế ngay trong khuôn viên Đại Nội.</p>
+              <div class="chapter-meta">Mở cửa: 07:30 – 17:00 hằng ngày</div>
+            </article>
+
+            <article class="chapter-card" data-exp="4" onclick="activateChapter(4)">
+              <span class="chapter-num">05 / Ngự uyển Vườn Thiệu Phương</span>
+              <h3>Nghỉ chân uống trà sen dưới tán cổ thụ của một trong Thần Kinh Nhị Thập Cảnh</h3>
+              <p>Điểm dừng lý tưởng tránh cái nắng buổi chiều giữa hồ sen, tiểu cảnh non bộ và kiến trúc đình tạ cung đình yên ả.</p>
+              <div class="chapter-meta">Mở cửa: 08:00 – 17:00 · Hỗ trợ ưu đãi trà bánh cho chủ thẻ</div>
+            </article>
+
+            <article class="chapter-card" data-exp="5" onclick="activateChapter(5)">
+              <span class="chapter-num">06 / Phủ Nội Vụ &amp; La’art</span>
+              <h3>Quà tặng di sản thủ công mỹ nghệ &amp; Đế Đô Khảo Cổ Ký</h3>
+              <p>Khám phá những chế tác sơn mài tinh xảo và hộp quà khảo cổ ký — cách lưu giữ một phần lịch sử Triều Nguyễn mang về phố thị.</p>
+              <div class="chapter-meta">Mở cửa theo giờ Đại Nội · Áp dụng quà tặng kèm LaSoong</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 6: BẢN ĐỒ BỐN DI SẢN BIỂU TƯỢNG -->
+    <section id="monuments" class="sec-well sec-ambient-gold">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker-gold">Chương 05 · Bản đồ tham quan Cố đô</span>
+            <h2 class="sec-h2">Bốn quần thể di tích làm nên diện mạo Hoàng triều Huế</h2>
+          </div>
+          <p class="sec-lead">
+            Nắm rõ đặc trưng kiến trúc và thời lượng đi từng điểm giúp bạn dễ chọn đúng vé lẻ hoặc vé liên tuyến 2 đến 5 ngày theo sức đi của gia đình.
+          </p>
+        </div>
+
+        <div class="monuments-grid">
+          <article class="monument-card" data-reveal data-parallax="-0.03">
+            <div class="photo-frame-fx" data-curtain onclick="openZoom('../../assets/hue-photos/01-dai-noi/dien-thai-hoa-01.jpg', 'Đại Nội &amp; Điện Thái Hoà')">
+              <img src="../../assets/hue-photos/01-dai-noi/dien-thai-hoa-01.jpg" alt="Điện Thái Hoà trong Đại Nội Huế" />
+              <span class="fx-zoom-hint">Xem cận cảnh</span>
+            </div>
+            <div class="monument-body">
+              <span class="chronicle-era">Trung tâm Kinh thành</span>
+              <h3 style="margin:0; font-size:18px; font-weight:500;">Đại Nội &amp; Điện Thái Hoà</h3>
+              <p class="why-card-desc">Trái tim quyền lực Triều Nguyễn với hơn 100 công trình cung điện, Thế Miếu, Diên Thọ và Vườn Thiệu Phương.</p>
+              <div class="monument-foot"><span>Gợi ý 2,5 – 3 giờ</span><strong>200.000đ</strong></div>
+            </div>
+          </article>
+
+          <article class="monument-card" data-reveal data-delay="1" data-parallax="0.03">
+            <div class="photo-frame-fx" data-curtain onclick="openZoom('../../assets/hue-photos/02-lang-tam/lang-minh-mang-01.jpg', 'Hiếu Lăng (Lăng Minh Mạng)')">
+              <img src="../../assets/hue-photos/02-lang-tam/lang-minh-mang-01.jpg" alt="Lăng Minh Mạng" />
+              <span class="fx-zoom-hint">Xem cận cảnh</span>
+            </div>
+            <div class="monument-body">
+              <span class="chronicle-era">Hương Trà · 12 km</span>
+              <h3 style="margin:0; font-size:18px; font-weight:500;">Hiếu Lăng (Lăng Minh Mạng)</h3>
+              <p class="why-card-desc">Đỉnh cao quy hoạch đối xứng nghiêm cẩn giữa 40 công trình soi bóng bên hồ Trừng Minh rộng lớn và rừng thông xanh.</p>
+              <div class="monument-foot"><span>Gợi ý 1,5 giờ</span><strong>150.000đ</strong></div>
+            </div>
+          </article>
+
+          <article class="monument-card" data-reveal data-delay="2" data-parallax="-0.03">
+            <div class="photo-frame-fx" data-curtain onclick="openZoom('../../assets/hue-photos/02-lang-tam/lang-tu-duc-01.jpg', 'Khiêm Lăng (Lăng Tự Đức)')">
+              <img src="../../assets/hue-photos/02-lang-tam/lang-tu-duc-01.jpg" alt="Lăng Tự Đức" />
+              <span class="fx-zoom-hint">Xem cận cảnh</span>
+            </div>
+            <div class="monument-body">
+              <span class="chronicle-era">Thuỷ Xuân · 6 km</span>
+              <h3 style="margin:0; font-size:18px; font-weight:500;">Khiêm Lăng (Lăng Tự Đức)</h3>
+              <p class="why-card-desc">Một bài thơ trữ tình bằng kiến trúc với Xung Khiêm Tạ soi mặt hồ Lưu Khiêm, nơi vị hoàng đế thi sĩ từng ngâm thơ, viết sử.</p>
+              <div class="monument-foot"><span>Gợi ý 1,5 giờ</span><strong>150.000đ</strong></div>
+            </div>
+          </article>
+
+          <article class="monument-card" data-reveal data-delay="3" data-parallax="0.03">
+            <div class="photo-frame-fx" data-curtain onclick="openZoom('../../assets/hue-photos/02-lang-tam/lang-khai-dinh-01.jpg', 'Ứng Lăng (Lăng Khải Định)')">
+              <img src="../../assets/hue-photos/02-lang-tam/lang-khai-dinh-01.jpg" alt="Lăng Khải Định" />
+              <span class="fx-zoom-hint">Xem cận cảnh</span>
+            </div>
+            <div class="monument-body">
+              <span class="chronicle-era">Thuỷ Bằng · 10 km</span>
+              <h3 style="margin:0; font-size:18px; font-weight:500;">Ứng Lăng (Lăng Khải Định)</h3>
+              <p class="why-card-desc">Giao thoa kiến trúc Á – Âu độc đáo trên triền núi Châu Chữ với cung Thiên Định khảm sành sứ, thuỷ tinh màu rực rỡ.</p>
+              <div class="monument-foot"><span>Gợi ý 1 giờ</span><strong>150.000đ</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 7: AUDIO THUYẾT MINH HOÀNG CUNG & BẢN ĐỒ NÉ NẮNG (29.000Đ) -->
+    <section id="insider-pass" class="sec-ground sec-backdrop">
+      <div class="sec-bg-media sec-bg-songhuong" data-bg-parallax aria-hidden="true"></div>
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker-gold" data-i18n="ipKicker">Chương 06 · Trải nghiệm khi tới Huế · 29.000đ</span>
+            <h2 class="sec-h2" data-i18n="ipTitle">Audio Thuyết minh Hoàng cung &amp; Bản đồ đi bộ né nắng</h2>
+          </div>
+          <p class="sec-lead" data-i18n="ipLead">
+            Thay vì đi giữa 520 héc-ta Kinh thành mà không hiểu tích xưa hoặc tốn 100.000đ – 150.000đ thuê thuyết minh ngoài, bạn chỉ cần mở điện thoại đeo tai nghe để vừa nghe kể chuyện 12 điểm di tích, vừa đi đúng 4 khung giờ mát và chạm NFC miễn phí.
+          </p>
+        </div>
+
+        <div class="audioguide-grid">
+          <!-- Interactive 3-Track Audio Guide Free Preview -->
+          <div class="audioguide-card" data-reveal>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <span class="kicker-gold" style="margin-bottom:4px;">Nghe thử trên trình duyệt</span>
+                <strong style="font-size:19px; font-weight:500;" id="guideActiveTitle">01. Bí mật 5 lối đi Ngọ Môn &amp; Lầu Ngũ Phụng</strong>
+              </div>
+              <button type="button" id="secAudioBtn" class="btn-gold btn-sm" onclick="toggleCourtAudio()">Nghe thử 30 giây</button>
+            </div>
+
+            <div class="audio-wave-track" aria-hidden="true">
+              <div id="audioWaveBar" class="audio-wave-bar"></div>
+            </div>
+
+            <div id="guideScriptBox" class="guide-script-box">
+              “Xin chào bạn trước Ngọ Môn — cổng chính phía Nam của Hoàng Thành. Hãy nhìn lên hai cánh tả hữu của Lầu Ngũ Phụng: ngói Thanh lưu ly xanh ôm lấy ngói Hoàng lưu ly vàng ở giữa như lời nhắc về trật tự âm dương thời Minh Mạng…”
+            </div>
+
+            <div class="track-list" role="list">
+              <button type="button" class="track-row is-active" onclick="selectGuideTrack(0, this)">
+                <div>
+                  <strong style="display:block; font-size:14px;">01. Ngọ Môn &amp; Lầu Ngũ Phụng (Song ngữ Việt – Anh)</strong>
+                  <span class="micro-trust">Thời lượng 02:15 · Kèm nền Nhã nhạc Cung đình NSND Bạch Hạc</span>
+                </div>
+                <span class="track-badge is-free">Miễn phí nghe thử</span>
+              </button>
+
+              <button type="button" class="track-row" onclick="selectGuideTrack(1, this)">
+                <div>
+                  <strong style="display:block; font-size:14px;">02. 162 bức phù điêu trên Cửu Đỉnh &amp; Thế Miếu</strong>
+                  <span class="micro-trust">Thời lượng 02:40 · Giải mã từng hình khắc đồng cổ thế kỷ 19</span>
+                </div>
+                <span class="track-badge">Mở trong gói 29k</span>
+              </button>
+
+              <button type="button" class="track-row" onclick="selectGuideTrack(2, this)">
+                <div>
+                  <strong style="display:block; font-size:14px;">03. Ngự uyển Thiệu Phương trong Thần Kinh Nhị Thập Cảnh</strong>
+                  <span class="micro-trust">Thời lượng 02:20 · Lối đi hành lang chữ Vạn &amp; thưởng trà sen</span>
+                </div>
+                <span class="track-badge">Mở trong gói 29k</span>
+              </button>
+            </div>
+
+            <div class="cta-row">
+              <button type="button" class="btn-outline btn-sm" onclick="addAudioPassToOrder()">
+                Thêm Audio Thuyết minh &amp; Bản đồ 29.000đ vào đơn
+              </button>
+              <span class="micro-trust">Dùng trực tiếp bằng trình duyệt · Không cần cài App</span>
+            </div>
+            <audio id="courtAudio" src="../../assets/official-hue/audio/nha-nhac-nsnd-bach-hac.mp3" preload="metadata"></audio>
+          </div>
+
+          <!-- Right Column: 4 Concrete Values + Real NFC Video -->
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="guide-perks-grid">
+              <div class="guide-perk-box">
+                <span class="chronicle-era">01 · Audio 12 điểm</span>
+                <strong>Thuyết minh nghe bằng tai nghe</strong>
+                <span>Kể chuyện lịch sử ngắn gọn tại Đại Nội và các lăng, thay cho việc đi xem tường thành không rõ tích xưa.</span>
+              </div>
+              <div class="guide-perk-box">
+                <span class="chronicle-era">02 · Né nắng 4 khung giờ</span>
+                <strong>Bản đồ lộ trình 07:30 – 19:00</strong>
+                <span>Mở Google Maps tới đúng góc vắng khách đoàn, nghỉ trà lúc nắng gắt và kịp giờ Nhã nhạc.</span>
+              </div>
+              <div class="guide-perk-box">
+                <span class="chronicle-era">03 · Trạm chạm NFC</span>
+                <strong>Ghim sẵn 2 trạm Bức tường số</strong>
+                <span>Tìm đúng điểm chạm điện thoại lưu tên kỷ niệm miễn phí cùng khung giờ 6 dịch vụ Hoàng cung.</span>
+              </div>
+              <div class="guide-perk-box">
+                <span class="chronicle-era">04 · Cẩm nang offline</span>
+                <strong>Lưu ý trang phục &amp; ẩm thực</strong>
+                <span>Quy tắc vào điện thờ, gợi ý chia tuyến 2–5 ngày hợp sức đi gia đình và quán ngon quanh Thành nội.</span>
+              </div>
+            </div>
+
+            <div class="nfc-video-box">
+              <video autoplay muted loop playsinline src="../../assets/official-hue/videos/buoc-cung-co-do-nfc.mp4" poster="../../assets/official-hue/huu-vu-ao-dai/chup-anh-4.jpg"></video>
+              <div class="pinned-caption-bar">
+                <span>Video thực tế trạm chạm NFC Bước cùng Cố đô — điểm dừng 07:30 trong bản đồ gói 29.000đ.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 8: ĐỒNG HÀNH HÀNH TRÌNH CỐ ĐÔ CÙNG LASOONG (TÔN TRỌNG ĐỐI TÁC & QUYỀN LỰA CHỌN) -->
+    <section id="partner-combo" class="sec-well sec-ambient-cinnabar">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker-gold" data-i18n="ptKicker">Chương 07 · Hệ sinh thái đồng hành</span>
+            <h2 class="sec-h2" data-i18n="ptTitle">Hành trình Cố đô trọn vẹn cùng LaSoong</h2>
+          </div>
+          <p class="sec-lead" data-i18n="ptLead">
+            Là đối tác phân phối đồng hành cùng Trung tâm Bảo tồn Di tích Cố đô Huế, LaSoong giữ nguyên biểu phí vé tham quan theo quy định Nhà nước và thiết kế thêm các gói trải nghiệm văn hoá để bạn thuận tiện chuẩn bị trọn chuyến đi tại một nơi — hoàn toàn tuỳ theo lựa chọn của bạn.
+          </p>
+        </div>
+
+        <div class="why-cards">
+          <article class="why-card">
+            <img src="../../assets/official-hue/thuyen-dien/thuyen-dien-dem-1.jpg" alt="Giữ lịch trải nghiệm Hoàng cung" />
+            <div class="why-card-body">
+              <span class="why-card-num">01 · Thuận tiện một điểm chạm</span>
+              <h3 class="why-card-title" data-i18n="w1T">Kết nối sẵn các trải nghiệm cung đình</h3>
+              <p class="why-card-desc" data-i18n="w1D">Bạn có thể chọn trước khung giờ cho Dạ Yến, Thuyền Điện sông Hương, Duyệt Thị Đường và Ngự uyển Thiệu Phương ngay trên một lịch trình.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <img src="../../assets/official-hue/huu-vu-ao-dai/chup-anh-4.jpg" alt="Quà tặng số trước và sau chuyến đi" />
+            <div class="why-card-body">
+              <span class="why-card-num">02 · Kỷ niệm trước giờ khởi hành</span>
+              <h3 class="why-card-title" data-i18n="w2T">Trải nghiệm Cổ phục AI 19.000đ &amp; thẻ ưu đãi</h3>
+              <p class="why-card-desc" data-i18n="w2D">Tạo bộ 3 ảnh kỷ niệm trước khi đi và nhận kèm thẻ ưu đãi thật tại Hữu Vu, Vườn Thiệu Phương cùng quà Phủ Nội Vụ.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <img src="../../assets/official-hue/thieu-phuong/goc-vuon-thieu-phuong.jpg" alt="Hệ sinh thái sự kiện LaSoong" />
+            <div class="why-card-body">
+              <span class="why-card-num">03 · Quyền lợi thành viên LaSoong</span>
+              <h3 class="why-card-title" data-i18n="w3T">Đồng bộ điểm thưởng sự kiện văn hoá</h3>
+              <p class="why-card-desc" data-i18n="w3D">Tích hợp mã dự thưởng Tour Đêm Hoàng Cung và ưu đãi gắn kết các chương trình âm nhạc Concert Thanh Xuân &amp; Hoa hậu Việt Nam.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 9: BIỂU PHÍ NIÊM YẾT 2026 & CÂU HỎI THƯỜNG GẶP -->
+    <section id="tickets" class="sec-ground sec-backdrop">
+      <div class="sec-bg-media sec-bg-ngomon" data-bg-parallax aria-hidden="true"></div>
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="kicker-gold" data-i18n="tkKicker">Chương 08 · Lên lịch &amp; Biểu phí niêm yết</span>
+            <h2 class="sec-h2" data-i18n="tkTitle">Chọn tuyến tham quan &amp; gói trải nghiệm tuỳ chọn</h2>
+          </div>
+          <p class="sec-lead" data-i18n="tkLead">
+            Biểu phí di tích theo đúng công bố của Trung tâm Bảo tồn Di tích Cố đô Huế. Các gói số của LaSoong hoàn toàn tuỳ chọn và tách riêng thành hai chứng từ rõ ràng.
+          </p>
+        </div>
+
+        <div class="order-grid">
+          <div>
+            <div class="tariff-row">
+              <div>
+                <strong>Đại Nội Huế (Hoàng Thành)</strong>
+                <span>Người lớn 200.000đ · Trẻ em 7–12 tuổi 40.000đ · Dưới 7 tuổi miễn phí</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" onclick="stepTicket('dainoi', -1)">-</button>
+                <span class="num" id="qty-dainoi">1</span>
+                <button type="button" class="step-btn" onclick="stepTicket('dainoi', 1)">+</button>
+              </div>
+            </div>
+            <div class="tariff-row">
+              <div>
+                <strong>Tuyến 3 điểm (Đại Nội + 2 Lăng, hạn 2 ngày)</strong>
+                <span>Người lớn 420.000đ · Trẻ em 80.000đ</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" onclick="stepTicket('tuyen3', -1)">-</button>
+                <span class="num" id="qty-tuyen3">0</span>
+                <button type="button" class="step-btn" onclick="stepTicket('tuyen3', 1)">+</button>
+              </div>
+            </div>
+            <div class="tariff-row">
+              <div>
+                <strong>Tuyến 4 điểm (Đại Nội + 3 Lăng, hạn 2 ngày)</strong>
+                <span>Người lớn 530.000đ · Trẻ em 100.000đ</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" onclick="stepTicket('tuyen4', -1)">-</button>
+                <span class="num" id="qty-tuyen4">0</span>
+                <button type="button" class="step-btn" onclick="stepTicket('tuyen4', 1)">+</button>
+              </div>
+            </div>
+            <div class="tariff-row">
+              <div>
+                <strong>Liên tuyến tất cả điểm di tích (hạn 5 ngày)</strong>
+                <span>Người lớn 600.000đ · Trẻ em 120.000đ</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" onclick="stepTicket('all', -1)">-</button>
+                <span class="num" id="qty-all">0</span>
+                <button type="button" class="step-btn" onclick="stepTicket('all', 1)">+</button>
+              </div>
+            </div>
+            <div class="tariff-row">
+              <div>
+                <strong>Nhã nhạc Nhà hát Duyệt Thị Đường (10:00 hoặc 15:00)</strong>
+                <span>Vé niêm yết 200.000đ mỗi suất biểu diễn</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" onclick="stepTicket('duyetthi', -1)">-</button>
+                <span class="num" id="qty-duyetthi">0</span>
+                <button type="button" class="step-btn" onclick="stepTicket('duyetthi', 1)">+</button>
+              </div>
+            </div>
+
+            <label class="addon-check">
+              <input type="checkbox" id="chk-cophuc" onchange="recalcOrder()" />
+              <span>
+                <strong style="color:var(--gold);">Tuỳ chọn LaSoong: Bộ 3 ảnh Cổ phục AI + Thẻ Đặc quyền 150k (19.000đ)</strong>
+                <span class="micro-trust" style="display:block;">Mở khoá 3 bản HD 1080×1920 + mã giảm Hữu Vu 15% + mã dự thưởng Tour Đêm.</span>
+              </span>
+            </label>
+            <label class="addon-check">
+              <input type="checkbox" id="chk-pass" onchange="recalcOrder()" />
+              <span>
+                <strong style="color:var(--gold);">Tuỳ chọn LaSoong: Audio Thuyết minh Hoàng cung (12 điểm) &amp; Bản đồ né nắng (29.000đ)</strong>
+                <span class="micro-trust" style="display:block;">Audio song ngữ Việt – Anh, lộ trình 4 khung giờ tránh nắng, ghim 2 trạm NFC và cẩm nang offline.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="invoice-box">
+            <h3 style="margin:0; font-size:20px; font-weight:500;">Tóm tắt hai đơn vị xuất hoá đơn</h3>
+            <div class="inv-line">
+              <span>Đơn vị 1: Trung tâm BTDT Cố đô Huế</span>
+              <strong class="num" id="sum-hue">200.000đ</strong>
+            </div>
+            <div class="inv-line">
+              <span>Đơn vị 2: LaSoong (Tiên Phong Invest)</span>
+              <strong class="num" style="color:var(--gold);" id="sum-lasoong">0đ</strong>
+            </div>
+            <div class="inv-line" style="border-bottom:0; font-size:17px;">
+              <strong>Tổng thanh toán dự kiến</strong>
+              <strong class="num" style="color:var(--gold);" id="sum-total">200.000đ</strong>
+            </div>
+            <div class="legal-alert">
+              Hai chứng từ tách biệt: mã vé vào cổng thuộc thẩm quyền Trung tâm Bảo tồn Di tích Cố đô Huế theo đúng biểu phí Nhà nước; gói trải nghiệm số do LaSoong phát hành độc lập.
+            </div>
+            <button type="button" id="mainCheckoutBtn" class="btn-gold" style="width:100%;" onclick="document.getElementById('mainOrderStatus').hidden=false;">
+              Xác nhận đơn tạm tính · 200.000đ
+            </button>
+            <div id="mainOrderStatus" class="micro-trust" style="border:1px solid var(--rule); padding:10px;" hidden>
+              Bản mẫu giao diện chưa kết nối cổng VietQR sản xuất. Toàn bộ logic tách 2 hoá đơn và đơn giá đã hoạt động chính xác.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ: Giải đáp các câu hỏi thực tế của du khách -->
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Trẻ em đi cùng gia đình được áp dụng mức vé nào? <span>+</span></summary>
+            <p>Theo biểu phí quy định tại Cố đô Huế, trẻ em dưới 7 tuổi được miễn vé tại tất cả điểm di tích; trẻ em từ 7 đến 12 tuổi áp dụng mức vé trẻ em (40.000đ tại Đại Nội, 30.000đ tại các lăng lớn hoặc 80.000đ – 120.000đ theo vé tuyến).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Tôi chưa đi Huế ngay có dùng được Gói Cổ phục 19.000đ không? <span>+</span></summary>
+            <p>Có. Bạn nhận ngay 3 ảnh chân dung mặc Nhật Bình / Long Bào 1080×1920 sau 15 giây để lưu giữ hoặc đăng Story ngay lập tức. Thẻ Đặc quyền giảm 15% tại Hữu Vu và ưu đãi Vườn Thiệu Phương đi kèm vẫn giữ nguyên hiệu lực sử dụng khi bạn đặt chân tới Huế.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Thời hạn sử dụng của vé liên tuyến 3 điểm, 4 điểm và tất cả điểm là bao lâu? <span>+</span></summary>
+            <p>Vé Tuyến 3 điểm (420.000đ) và Tuyến 4 điểm (530.000đ) có giá trị sử dụng trong 2 ngày liên tiếp; vé Liên tuyến tất cả điểm (600.000đ) có giá trị trong 5 ngày để bạn thong thả đi hết các lăng tẩm và Đại Nội.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vì sao hệ thống tách thành hai hoá đơn khi thanh toán? <span>+</span></summary>
+            <p>Để minh bạch tuyệt đối nghĩa vụ pháp lý: phí tham quan di tích thuộc phần thu hộ / chuyển tiếp nguyên giá theo niêm yết của Trung tâm Bảo tồn Di tích Cố đô Huế, còn gói ảnh AI và trợ lý hành trình là sản phẩm số độc lập của LaSoong.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px;">
+      <strong>LaSoong · Cố đô Huế (hue.lasoong.com)</strong>
+      <span>Tư liệu hình ảnh, video và Nhã nhạc: Trung tâm Bảo tồn Di tích Cố đô Huế &amp; Công ty Cổ phần Tiên Phong Invest.</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Cinema Bar -->
+  <aside id="stickyBar" class="sticky-bar" aria-label="Thanh thao tác nhanh">
+    <div class="container sticky-bar-inner">
+      <div>
+        <strong style="color:var(--gold);" id="stickyTotal">Tổng đơn tạm tính: 200.000đ</strong>
+        <span class="micro-trust" style="margin-left:12px;">Khám phá Cố đô Huế · Thử cổ phục 0đ trong 15 giây</span>
+      </div>
+      <div class="cta-row">
+        <button type="button" class="btn-outline btn-sm" onclick="openFlowModal(1)">Thử cổ phục miễn phí (0đ)</button>
+        <a href="#tickets" class="btn-gold btn-sm">Lên lịch &amp; Xem biểu phí</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL 3 BƯỚC: 0Đ TRY-ON -> WATERMARK + VIETQR 19K + 200K BRIDGE -> UNLOCKED HD -->
+  <div id="flowModal" class="modal-backdrop" hidden>
+    <div class="modal-shell" role="dialog" aria-modal="true" aria-label="Studio Cổ phục AI Triều Nguyễn">
+      <div class="modal-head">
+        <div class="step-tabs">
+          <button type="button" id="mTab1" class="step-tab is-active" onclick="goModalStep(1)">01 · Tải selfie thử 0đ</button>
+          <button type="button" id="mTab2" class="step-tab" onclick="goModalStep(2)">02 · Xem trước &amp; Mở khoá 19.000đ</button>
+          <button type="button" id="mTab3" class="step-tab" onclick="goModalStep(3)">03 · Nhận 3 ảnh HD + Thẻ Huế</button>
+        </div>
+        <button type="button" class="btn-outline btn-sm" onclick="closeFlowModal()">Đóng studio</button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="modalStep1" class="modal-body">
+        <div class="modal-2col">
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <span class="kicker-gold" style="margin-bottom:0;">Bước 1 / 3 · Xem thử miễn phí 15 giây</span>
+            <h2 class="sec-h2" style="font-size:30px;">Thử khuôn mặt bạn trong Cổ phục Triều Nguyễn</h2>
+            <p class="sec-lead" style="font-size:14.5px;">
+              Chỉ mở khoá 19.000đ khi bạn thực sự ưng bản xem thử và muốn nhận trọn bộ 3 ảnh HD + Thẻ Đặc quyền giảm 15% tại Đại Nội.
+            </p>
+            <label for="selfieUpload" class="dropzone">
+              <strong id="uploadLabel" style="color:var(--gold); display:block;">Chạm để tải ảnh selfie từ máy (JPG / PNG)</strong>
+              <span class="micro-trust">Không cần đăng nhập · Ảnh gốc xoá tự động sau 24h</span>
+            </label>
+            <input id="selfieUpload" type="file" accept="image/*" hidden onchange="onSelfieSelected(event)" />
+
+            <div>
+              <label for="guestInput" style="display:block; font-size:13px; margin-bottom:6px; color:var(--ink-2);">Tên khắc trên triện son &amp; Thẻ Đặc quyền</label>
+              <input id="guestInput" type="text" class="input-dark" value="Nguyễn Minh Quân" oninput="syncModalName()" />
+            </div>
+
+            <div>
+              <span style="display:block; font-size:13px; margin-bottom:8px; color:var(--ink-2);">Chọn bộ trang phục ưu tiên</span>
+              <div class="ba-controls" style="margin-bottom:0;">
+                <button type="button" class="btn-pill-dark is-active" onclick="pickModalStyle('nhatbinh', this)">Nữ · Nhật Bình</button>
+                <button type="button" class="btn-pill-dark" onclick="pickModalStyle('longbao', this)">Nam · Long Bào</button>
+                <button type="button" class="btn-pill-dark" onclick="pickModalStyle('kieuson', this)">Kiệu Son</button>
+              </div>
+            </div>
+
+            <div class="cta-row">
+              <button type="button" class="btn-gold" onclick="runFreePreview()">Tạo ảnh xem thử miễn phí (0đ)</button>
+              <button type="button" class="btn-outline" onclick="useSampleSelfie()">Dùng gương mặt mẫu</button>
+            </div>
+            <div id="step1Prog" class="micro-trust" style="color:var(--gold);" hidden>Đang dựng bản xem thử miễn phí 720p...</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="wm-card">
+              <img src="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" alt="Thành phẩm mẫu Nhật Bình" />
+            </div>
+            <div class="wm-card">
+              <img src="../../assets/ai-cophuc-samples/story-02-ao-tac-cong-thanh.png" alt="Thành phẩm mẫu Long Bào" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="modalStep2" class="modal-body" hidden>
+        <div class="modal-2col">
+          <div>
+            <div class="wm-stage">
+              <div class="wm-card">
+                <img id="m2Img1" src="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" alt="Bản xem thử 01" />
+                <canvas id="m2CustomCanvas" width="1080" height="1920" hidden></canvas>
+                <div class="wm-ribbon">Bản xem thử 720p · LaSoong Preview</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="wm-card">
+                  <img src="../../assets/ai-cophuc-samples/story-02-ao-tac-cong-thanh.png" alt="Bản 02 đang khoá" />
+                  <div class="locked-veil">
+                    <strong style="font-size:13.5px;">Bản 02 · Long Bào Cổng Thành</strong>
+                    <span style="font-size:12px; color:var(--gold);">Mở khoá HD + bỏ watermark</span>
+                  </div>
+                </div>
+                <div class="wm-card">
+                  <img src="../../assets/ai-cophuc-samples/story-03-kieu-son-hoang-thanh.png" alt="Bản 03 đang khoá" />
+                  <div class="locked-veil">
+                    <strong style="font-size:13.5px;">Bản 03 · Kiệu Son Hoàng Thành</strong>
+                    <span style="font-size:12px; color:var(--gold);">Mở khoá HD + bỏ watermark</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0; font-size:24px; font-weight:200;">Mở khoá trọn bộ 19.000đ</h3>
+              <span style="background:var(--cinnabar); padding:5px 10px; font-size:12px; font-weight:600;">Ưu đãi &gt;150.000đ</span>
+            </div>
+
+            <div class="val-list" style="margin-bottom:0;">
+              <div class="val-row" style="padding-block:10px;">
+                <div><strong>3 ảnh HD 1080×1920 sạch watermark + Triện son</strong></div>
+                <span class="val-tag">Tải ngay</span>
+              </div>
+              <div class="val-row" style="padding-block:10px;">
+                <div><strong>Thẻ Đặc quyền giảm 15% Hữu Vu, trà Thiệu Phương, La’art</strong></div>
+                <span class="val-tag">&gt;150.000đ</span>
+              </div>
+              <div class="val-row" style="padding-block:10px;">
+                <div><strong>01 Mã dự thưởng Tour Đêm Hoàng Cung &amp; Concert</strong></div>
+                <span class="val-tag">Đi kèm</span>
+              </div>
+            </div>
+
+            <div class="qr-box">
+              <svg width="92" height="92" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mã QR VietQR mẫu">
+                <rect width="27" height="27" fill="#EDE7DC"/>
+                <path d="M2 2h7v7H2V2zm1.5 1.5v4h4v-4h-4zM5 5h1v1H5V5zm13-3h7v7h-7V2zm1.5 1.5v4h4v-4h-4zM21 5h1v1h-1V5zM2 18h7v7H2v-7zm1.5 1.5v4h4v-4h-4zM5 21h1v1H5v-1zm6-17h2v2h-2V4zm3 0h2v2h-2V4zm-3 3h2v2h-2V7zm3 3h2v2h-2v-2zm-3 3h2v2h-2v-2zm3 3h2v2h-2v-2zm3-3h2v2h-2v-2zm3 3h2v2h-2v-2zm-3 3h2v2h-2v-2zm3 3h2v2h-2v-2zm-6 3h2v2h-2v-2zm-10-9h2v2H5v-2zm3 0h2v2H8v-2z" fill="#141210"/>
+              </svg>
+              <div>
+                <strong style="color:var(--gold);" id="qrTitle">Quét VietQR · 19.000đ</strong>
+                <div class="micro-trust">Tự động mở khoá HD &amp; cấp thẻ sau 3 giây qua mọi App ngân hàng.</div>
+              </div>
+            </div>
+
+            <label class="bridge-box" style="display:block; cursor:pointer;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="font-size:14px; font-weight:600; color:var(--gold);">
+                  <input type="checkbox" id="bridgeHueChk" style="accent-color:var(--gold); margin-right:6px;" onchange="syncBridgeTicket()" />
+                  Chọn kèm Vé Đại Nội Huế chính thức (giữ nguyên biểu phí 200k)
+                </span>
+                <strong class="num">+200.000đ</strong>
+              </div>
+              <div class="micro-trust" style="margin-top:6px;">
+                Thuận tiện kết nối sẵn lịch trình tham quan &amp; xuất 2 hoá đơn tách biệt (TTBT Huế + LaSoong).
+              </div>
+            </label>
+
+            <div class="cta-row">
+              <button type="button" id="unlockPayBtn" class="btn-cinnabar" style="flex:1;" onclick="simulateVietQrSuccess()">Mô phỏng đã quét VietQR → Mở khoá 19.000đ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="modalStep3" class="modal-body" hidden>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px;">
+          <div>
+            <span class="kicker-gold" style="margin-bottom:4px;">Đã mở khoá thành công · #LS-2026-0819</span>
+            <h3 style="margin:0; font-size:26px; font-weight:200;">Bộ 3 ảnh HD 1080×1920 &amp; Thẻ Đặc quyền của <span id="m3NameDisplay">Nguyễn Minh Quân</span></h3>
+          </div>
+          <div class="cta-row">
+            <a href="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" download class="btn-gold btn-sm">Tải Bản 01 HD</a>
+            <button type="button" id="m3CustomDlBtn" class="btn-outline btn-sm" onclick="downloadCustomModalPng()" hidden>Tải ảnh selfie đã đóng triện</button>
+          </div>
+        </div>
+
+        <div class="thumb-trio" style="margin-top:0;">
+          <div class="wm-card">
+            <img id="m3Img1" src="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" alt="HD 01" />
+            <canvas id="m3CustomCanvas" width="1080" height="1920" hidden></canvas>
+            <div style="padding:10px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
+              <span>Nhật Bình HD</span>
+              <a href="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" download style="color:var(--gold);">Tải PNG</a>
+            </div>
+          </div>
+          <div class="wm-card">
+            <img src="../../assets/ai-cophuc-samples/story-02-ao-tac-cong-thanh.png" alt="HD 02" />
+            <div style="padding:10px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
+              <span>Long Bào HD</span>
+              <a href="../../assets/ai-cophuc-samples/story-02-ao-tac-cong-thanh.png" download style="color:var(--gold);">Tải PNG</a>
+            </div>
+          </div>
+          <div class="wm-card">
+            <img src="../../assets/ai-cophuc-samples/story-03-kieu-son-hoang-thanh.png" alt="HD 03" />
+            <div style="padding:10px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
+              <span>Kiệu Son HD</span>
+              <a href="../../assets/ai-cophuc-samples/story-03-kieu-son-hoang-thanh.png" download style="color:var(--gold);">Tải PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-2col" style="margin-top:20px;">
+          <div class="qr-box">
+            <div>
+              <span class="kicker-gold" style="margin-bottom:4px;">Thẻ Đặc quyền Huế · LS-HUE-VIP-0819</span>
+              <strong id="m3CardOwner" style="display:block; font-size:17px;">Nguyễn Minh Quân</strong>
+              <div class="micro-trust" style="margin-top:4px;">Giảm 15% Hữu Vu · Trà Thiệu Phương · Quà La’art Phủ Nội Vụ</div>
+              <div style="margin-top:6px; font-size:13px; color:var(--gold);">Mã dự thưởng Tour Đêm: LS-LUCKY-2026-8819</div>
+            </div>
+          </div>
+          <div class="bridge-box" style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
+            <strong style="font-size:16px;">Bạn đã sẵn Thẻ ưu đãi &gt;150.000đ tại Đại Nội</strong>
+            <div class="micro-trust">Khi sẵn sàng lên lịch đi Huế, bạn có thể chọn thêm tuyến tham quan và giữ suất trải nghiệm cung đình ngay bên dưới.</div>
+            <div>
+              <a href="#tickets" class="btn-gold btn-sm" onclick="closeFlowModal(); document.getElementById('chk-cophuc').checked=true; recalcOrder();">
+                Chuyển tới bảng lên lịch đi Huế
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom Lightbox -->
+  <div id="zoomBox" class="modal-backdrop" hidden onclick="if(event.target===this) this.hidden=true">
+    <div style="max-width:440px; width:100%; background:var(--bg-ground); border:1px solid var(--gold); padding:14px;">
+      <img id="zoomImg" src="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" alt="Phóng to" style="width:100%; aspect-ratio:9/16; object-fit:cover;" />
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+        <span id="zoomCap" class="micro-trust">Mẫu 01</span>
+        <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('zoomBox').hidden=true">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRICES = { dainoi: 200000, tuyen3: 420000, tuyen4: 530000, all: 600000, duyetthi: 200000 };
+    const qty = { dainoi: 1, tuyen3: 0, tuyen4: 0, all: 0, duyetthi: 0 };
+    let lang = 'vi';
+    let userSelfieImg = null;
+    let modalStyle = 'nhatbinh';
+
+    const TRIVIA = [
+      {
+        h: 'Vì sao lầu Ngũ Phụng mang hai sắc ngói vàng và xanh?',
+        p: 'Tầng trên trung tâm của Lầu Ngũ Phụng lợp ngói Hoàng lưu ly màu vàng rực — sắc màu dành riêng cho Hoàng đế, trong khi hai cánh tả hữu lợp ngói Thanh lưu ly xanh biếc tạo thế cân bằng âm dương và hài hoà cùng bầu trời cố đô.'
+      },
+      {
+        h: '162 bức phù điêu trên Cửu Đỉnh — cuốn bách khoa toàn thư đúc bằng đồng',
+        p: 'Đặt trước Thế Miếu, chín chiếc đỉnh đồng đúc thời vua Minh Mạng chạm nổi 162 hình ảnh về non sông, cửa biển, sản vật, chim thú và vũ trụ quan Đại Nam — là di sản tư liệu thế giới được UNESCO ghi danh.'
+      },
+      {
+        h: 'Vườn Thiệu Phương — khu ngự uyển nằm trong Thần Kinh Nhị Thập Cảnh',
+        p: 'Vua Thiệu Trị từng xếp Ngự uyển Thiệu Phương vào hai mươi thắng cảnh đẹp nhất đất Kinh kỳ, với dãy hành lang nối chữ Vạn che nắng mưa giúp hoàng thất dạo ngắm hồ sen bốn mùa.'
+      },
+      {
+        h: 'Ý nghĩa của món Nem Công Chả Phượng trên bàn Dạ Yến cung đình',
+        p: 'Không chỉ là ẩm thực, nghệ nhân Huế xưa tạo hình phượng múa từ thịt nạc giã nhuyễn, gia vị ngũ vị hương và rau củ chạm tỉa cầu kỳ — thể hiện lòng hiếu kính và tính mỹ thuật trong từng bữa yến tiệc.'
+      }
+    ];
+
+    function pickTrivia(idx, btn) {
+      btn.parentElement.querySelectorAll('.btn-pill-dark').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('triviaContent').innerHTML =
+        '<h3 style="margin:0 0 8px; font-size:20px; font-weight:500;">' + TRIVIA[idx].h + '</h3>' +
+        '<p class="sec-lead" style="font-size:15px;">' + TRIVIA[idx].p + '</p>';
+    }
+
+    const quizState = { 1: 'night', 2: 'story', 3: 'couple' };
+    function setQuiz(q, val, btn) {
+      quizState[q] = val;
+      btn.parentElement.querySelectorAll('.btn-pill-dark').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const map = {
+        night: {
+          title: 'Người thưởng ngoạn Đêm Hoàng cung &amp; Nhã nhạc',
+          desc: 'Bạn phù hợp với nhịp chiều muộn và tối: dạo Đại Nội lúc nắng dịu, ngồi Duyệt Thị Đường nghe Nhã nhạc UNESCO rồi dùng Dạ Yến dưới đèn lồng Hoàng Thành.',
+          costume: 'Nhật Bình · Kiệu Son',
+          route: 'Đại Nội + Duyệt Thị Đường'
+        },
+        garden: {
+          title: 'Người thưởng trà giữa Ngự uyển Thiệu Phương',
+          desc: 'Bạn yêu sự tĩnh lặng sớm mai: vào Ngọ Môn lúc 07:30 chạm NFC miễn phí, dạo hành lang chữ Vạn rồi nghỉ trà sen dưới tán cổ thụ vườn Thiệu Phương.',
+          costume: 'Ngũ Thân · Áo Tấc truyền thống',
+          route: 'Đại Nội + Vườn Thiệu Phương'
+        },
+        arch: {
+          title: 'Người tìm dấu ấn kiến trúc các triều vua',
+          desc: 'Bạn hứng thú với quy hoạch phong thuỷ và sử liệu: nên chọn vé tuyến kết hợp Đại Nội cùng Hiếu Lăng Minh Mạng và Ứng Lăng Khải Định trong 2 ngày.',
+          costume: 'Long Bào Cổng Thành',
+          route: 'Tuyến 3 điểm (420.000đ · 2 ngày)'
+        }
+      };
+      const res = map[quizState[1]];
+      document.getElementById('quizPersonaTitle').innerHTML = res.title;
+      document.getElementById('quizPersonaDesc').textContent = res.desc;
+      document.getElementById('quizCostume').textContent = res.costume;
+      document.getElementById('quizRoute').textContent = res.route;
+    }
+
+    const ROYAL_SAMPLES = [
+      {
+        src: '../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png',
+        cap: 'Bản 01: Nhật Bình Hoàng Cung · Chuẩn dọc 1080×1920 kèm dấu triện son'
+      },
+      {
+        src: '../../assets/ai-cophuc-samples/story-02-ao-tac-cong-thanh.png',
+        cap: 'Bản 02: Long Bào Cổng Thành · Chuẩn dọc 1080×1920 nền Điện Kiến Trung'
+      },
+      {
+        src: '../../assets/ai-cophuc-samples/story-03-kieu-son-hoang-thanh.png',
+        cap: 'Bản 03: Kiệu Son Hoàng Thành · Chuẩn dọc 1080×1920 bối cảnh Cung Diên Thọ'
+      }
+    ];
+    function pickRoyalSample(idx, btn) {
+      btn.parentElement.querySelectorAll('.btn-pill-dark').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('royalHeroSample').src = ROYAL_SAMPLES[idx].src;
+      document.getElementById('royalSampleCaption').textContent = ROYAL_SAMPLES[idx].cap;
+    }
+
+    const CHAPTERS = [
+      { type: 'video', src: '../../assets/official-hue/videos/da-yen-dem-hoang-cung.mp4', cap: '01 / Dạ Yến Hoàng Cung — đoạn phim tư liệu quay trực tiếp tại Hoàng Thành Huế.' },
+      { type: 'img', src: '../../assets/official-hue/duyet-thi-duong/mua-cung-dinh.png', cap: '02 / Nhà hát Duyệt Thị Đường — Múa cung đình và Nhã nhạc UNESCO 10:00 & 15:00.' },
+      { type: 'img', src: '../../assets/official-hue/thuyen-dien/thuyen-dien-dem-1.jpg', cap: '03 / Thuyền Điện Sông Hương — Du ngoạn đêm tĩnh lặng không khói xăng.' },
+      { type: 'img', src: '../../assets/official-hue/huu-vu-ao-dai/chup-anh-1.jpg', cap: '04 / Không gian Hữu Vu — Giảm 15% cổ phục Nhật Bình & Áo Tấc với thẻ LaSoong.' },
+      { type: 'img', src: '../../assets/official-hue/thieu-phuong/thuong-tra-thieu-phuong.png', cap: '05 / Ngự uyển Thiệu Phương — Nghỉ trà sen cung đình giữa tán cây cổ thụ.' },
+      { type: 'img', src: '../../assets/official-hue/phu-noi-vu/san-pham-di-san-1.jpg', cap: '06 / Phủ Nội Vụ — Quà di sản thủ công mỹ nghệ & Đế Đô Khảo Cổ Ký.' }
+    ];
+
+    function activateChapter(idx) {
+      document.querySelectorAll('.chapter-card').forEach((el, i) => el.classList.toggle('is-active', i === idx));
+      const ch = CHAPTERS[idx];
+      const v = document.getElementById('pinnedVid');
+      const im = document.getElementById('pinnedImg');
+      if (ch.type === 'video') {
+        im.hidden = true;
+        v.hidden = false;
+        v.classList.remove('is-swapping');
+        void v.offsetWidth;
+        v.classList.add('is-swapping');
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+        v.hidden = true;
+        im.hidden = false;
+        im.src = ch.src;
+        im.classList.remove('is-swapping');
+        void im.offsetWidth;
+        im.classList.add('is-swapping');
+      }
+      document.getElementById('pinnedCaption').textContent = ch.cap;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) activateChapter(Number(e.target.dataset.exp));
+      }
+    }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 });
+    document.querySelectorAll('.chapter-card').forEach(c => observer.observe(c));
+
+    const stickyBar = document.getElementById('stickyBar');
+    new IntersectionObserver((entries) => {
+      stickyBar.classList.toggle('is-visible', !entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(document.getElementById('hero'));
+
+    function switchHeroScene(which) {
+      const vid = document.getElementById('heroVideo');
+      document.getElementById('sceneDaYenBtn').classList.toggle('is-active', which === 'dayen');
+      document.getElementById('sceneFlyBtn').classList.toggle('is-active', which === 'flycam');
+      vid.src = which === 'dayen'
+        ? '../../assets/official-hue/videos/da-yen-dem-hoang-cung.mp4'
+        : '../../assets/videos/hue-aerial-hoang-thanh.mp4';
+      vid.play().catch(() => {});
+    }
+
+    function toggleHeroVideo() {
+      const vid = document.getElementById('heroVideo');
+      const btn = document.getElementById('heroVideoToggle');
+      if (vid.paused) {
+        vid.play();
+        btn.textContent = lang === 'vi' ? 'Tạm dừng video' : 'Pause film';
+      } else {
+        vid.pause();
+        btn.textContent = lang === 'vi' ? 'Phát tiếp video' : 'Resume film';
+      }
+    }
+
+    function toggleCourtAudio() {
+      const aud = document.getElementById('courtAudio');
+      const b1 = document.getElementById('heroAudioBtn');
+      const b2 = document.getElementById('secAudioBtn');
+      if (aud.paused) {
+        aud.play();
+        b1.classList.add('is-active');
+        b1.textContent = lang === 'vi' ? 'Tắt Nhã nhạc Cung đình' : 'Mute Royal Court Music';
+        b2.textContent = lang === 'vi' ? 'Tạm dừng nghe thử' : 'Pause preview';
+      } else {
+        aud.pause();
+        b1.classList.remove('is-active');
+        b1.textContent = lang === 'vi' ? 'Nghe Nhã nhạc Cung đình (NSND Bạch Hạc)' : 'Play Royal Court Music';
+        b2.textContent = lang === 'vi' ? 'Nghe thử 30 giây' : 'Preview 30s audio';
+      }
+    }
+
+    const GUIDE_TRACKS = [
+      {
+        title: '01. Bí mật 5 lối đi Ngọ Môn & Lầu Ngũ Phụng',
+        script: '“Xin chào bạn trước Ngọ Môn — cổng chính phía Nam của Hoàng Thành. Hãy nhìn lên hai cánh tả hữu của Lầu Ngũ Phụng: ngói Thanh lưu ly xanh ôm lấy ngói Hoàng lưu ly vàng ở giữa như lời nhắc về trật tự âm dương thời Minh Mạng…”',
+        playLabel: 'Nghe thử 30 giây'
+      },
+      {
+        title: '02. 162 bức phù điêu trên Cửu Đỉnh & Thế Miếu',
+        script: '“[Đoạn mở khoá trong gói 29.000đ] Đứng trước sân Thế Miếu, chiếc Cao Đỉnh ở chính giữa là biểu tượng vua Gia Long, chạm nổi sông Bến Nghé, biển Đông và hình ảnh kỳ hoa dị thảo Đại Nam…”',
+        playLabel: 'Nghe nhạc nền + Xem trích đoạn'
+      },
+      {
+        title: '03. Ngự uyển Thiệu Phương trong Thần Kinh Nhị Thập Cảnh',
+        script: '“[Đoạn mở khoá trong gói 29.000đ] Bước qua dãy hành lang chữ Vạn rợp bóng cổ thụ, bạn đang đứng trong khu vườn được vua Thiệu Trị xếp vào hai mươi cảnh đẹp nhất đất Kinh kỳ…”',
+        playLabel: 'Nghe nhạc nền + Xem trích đoạn'
+      }
+    ];
+
+    function selectGuideTrack(idx, btn) {
+      btn.parentElement.querySelectorAll('.track-row').forEach(r => r.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('guideActiveTitle').textContent = GUIDE_TRACKS[idx].title;
+      document.getElementById('guideScriptBox').textContent = GUIDE_TRACKS[idx].script;
+      const aud = document.getElementById('courtAudio');
+      if (aud.paused) document.getElementById('secAudioBtn').textContent = GUIDE_TRACKS[idx].playLabel;
+    }
+
+    function addAudioPassToOrder() {
+      const chk = document.getElementById('chk-pass');
+      chk.checked = true;
+      recalcOrder();
+      const tk = document.getElementById('tickets');
+      if (tk) tk.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('courtAudio').addEventListener('timeupdate', function () {
+      const bar = document.getElementById('audioWaveBar');
+      if (!bar || !this.duration) return;
+      bar.style.width = Math.min(100, (this.currentTime / this.duration) * 100).toFixed(1) + '%';
+    });
+
+    function openZoom(src, cap) {
+      document.getElementById('zoomImg').src = src;
+      document.getElementById('zoomCap').textContent = cap;
+      document.getElementById('zoomBox').hidden = false;
+    }
+
+    function fmtVnd(n) { return n.toLocaleString('vi-VN') + (lang === 'vi' ? 'đ' : ' VND'); }
+    function stepTicket(k, d) {
+      qty[k] = Math.max(0, Math.min(20, qty[k] + d));
+      document.getElementById('qty-' + k).textContent = qty[k];
+      recalcOrder();
+    }
+    function recalcOrder() {
+      const hue = Object.keys(PRICES).reduce((a, k) => a + qty[k] * PRICES[k], 0);
+      const ls = (document.getElementById('chk-cophuc').checked ? 19000 : 0) + (document.getElementById('chk-pass').checked ? 29000 : 0);
+      const tot = hue + ls;
+      document.getElementById('sum-hue').textContent = fmtVnd(hue);
+      document.getElementById('sum-lasoong').textContent = fmtVnd(ls);
+      document.getElementById('sum-total').textContent = fmtVnd(tot);
+      document.getElementById('mainCheckoutBtn').textContent = (lang === 'vi' ? 'Xác nhận đơn tạm tính · ' : 'Review split order · ') + fmtVnd(tot);
+      document.getElementById('stickyTotal').textContent = (lang === 'vi' ? 'Tổng đơn tạm tính: ' : 'Current total: ') + fmtVnd(tot);
+    }
+
+    function openFlowModal(step = 1) { document.getElementById('flowModal').hidden = false; goModalStep(step); }
+    function closeFlowModal() { document.getElementById('flowModal').hidden = true; }
+    function goModalStep(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('modalStep' + i).hidden = (i !== n);
+        document.getElementById('mTab' + i).classList.toggle('is-active', i === n);
+      });
+      if (userSelfieImg) drawModalCanvas(n);
+    }
+    function pickModalStyle(st, btn) {
+      modalStyle = st;
+      btn.parentElement.querySelectorAll('.btn-pill-dark').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+    function syncModalName() {
+      const nm = document.getElementById('guestInput').value.trim() || 'Nguyễn Minh Quân';
+      document.getElementById('m3NameDisplay').textContent = nm;
+      document.getElementById('m3CardOwner').textContent = nm;
+    }
+    function onSelfieSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById('uploadLabel').textContent = 'Đã chọn ảnh: ' + file.name;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const im = new Image();
+        im.onload = () => { userSelfieImg = im; };
+        im.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+    function useSampleSelfie() {
+      userSelfieImg = null;
+      document.getElementById('uploadLabel').textContent = 'Đang dùng gương mặt mẫu studio Huế';
+      runFreePreview();
+    }
+    function runFreePreview() {
+      const p = document.getElementById('step1Prog');
+      p.hidden = false;
+      p.textContent = '1/2 Đang phân tích nét mặt & ánh sáng cung đình...';
+      setTimeout(() => { p.textContent = '2/2 Đang dựng bản xem thử 720p & dấu triện son...'; }, 600);
+      setTimeout(() => { p.hidden = true; goModalStep(2); }, 1300);
+    }
+    function drawModalCanvas(stepIdx) {
+      const cid = stepIdx === 2 ? 'm2CustomCanvas' : 'm3CustomCanvas';
+      const iid = stepIdx === 2 ? 'm2Img1' : 'm3Img1';
+      const canvas = document.getElementById(cid);
+      const imgEl = document.getElementById(iid);
+      if (!canvas || !userSelfieImg) {
+        if (imgEl) imgEl.hidden = false;
+        if (canvas) canvas.hidden = true;
+        return;
+      }
+      imgEl.hidden = true;
+      canvas.hidden = false;
+      if (stepIdx === 3) document.getElementById('m3CustomDlBtn').hidden = false;
+
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+      const nm = document.getElementById('guestInput').value.trim() || 'Nguyễn Minh Quân';
+      ctx.fillStyle = '#1C1612';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#C89B54';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+      const px = 140, py = 240, pw = 800, ph = 1120;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(px, py, pw, ph);
+      ctx.clip();
+      const sc = Math.max(pw / userSelfieImg.width, ph / userSelfieImg.height);
+      const dw = userSelfieImg.width * sc, dh = userSelfieImg.height * sc;
+      ctx.drawImage(userSelfieImg, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+      ctx.restore();
+      ctx.strokeRect(px, py, pw, ph);
+      ctx.fillStyle = '#E0BD7E';
+      ctx.textAlign = 'center';
+      ctx.font = '700 24px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('Cố đô Huế · Triều Nguyễn · Bản độc bản', W / 2, 130);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#EDE7DC';
+      ctx.font = '800 46px "Be Vietnam Pro", sans-serif';
+      ctx.fillText(modalStyle === 'longbao' ? 'Long Bào Cổng Thành' : 'Nhật Bình Hoàng Cung', 84, 1570);
+      ctx.font = '600 28px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('Chân dung: ' + nm, 84, 1640);
+      ctx.save();
+      ctx.translate(W - 180, 1630);
+      ctx.rotate(-0.07);
+      ctx.fillStyle = '#B83B28';
+      ctx.fillRect(-80, -80, 160, 160);
+      ctx.strokeStyle = '#EDE7DC';
+      ctx.strokeRect(-70, -70, 140, 140);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#EDE7DC';
+      ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('Cố đô Huế', 0, -10);
+      ctx.font = '700 17px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('Triện son', 0, 26);
+      ctx.restore();
+    }
+    function downloadCustomModalPng() {
+      const c = document.getElementById('m3CustomCanvas');
+      const a = document.createElement('a');
+      a.download = 'cophuc-ca-nhan-1080x1920.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+    function syncBridgeTicket() {
+      const on = document.getElementById('bridgeHueChk').checked;
+      const tot = on ? '219.000đ' : '19.000đ';
+      document.getElementById('qrTitle').textContent = 'Quét VietQR · ' + tot;
+      document.getElementById('unlockPayBtn').textContent = 'Mô phỏng đã quét VietQR → Mở khoá ' + tot;
+      document.getElementById('chk-cophuc').checked = true;
+      if (on && qty.dainoi === 0) { qty.dainoi = 1; document.getElementById('qty-dainoi').textContent = '1'; }
+      recalcOrder();
+    }
+    function simulateVietQrSuccess() {
+      document.getElementById('chk-cophuc').checked = true;
+      recalcOrder();
+      goModalStep(3);
+    }
+
+    const I18N = {
+      vi: {
+        navStory: 'Câu chuyện di sản', navQuiz: 'Khám phá gu Huế', navCostume: 'Cổ phục Triều Nguyễn', navExp: 'Không gian Hoàng cung', navTickets: 'Lên lịch & Vé', navCta: 'Lên lịch đi Huế',
+        heroTitle: 'Cố đô Huế — Một đêm trong Hoàng cung',
+        heroDesc: 'Hơn hai trăm năm sau ngày dựng Kinh thành, tiếng Nhã nhạc vẫn vang lên dưới mái ngói lưu ly và những bức tường son rêu phong bên dòng sông Hương. Hãy chậm lại một nhịp để chạm vào ký ức Triều Nguyễn trước khi lên đường.',
+        heroCta1: 'Khám phá câu chuyện Cố đô', heroCta2: 'Thử hoá thân Cổ phục (0đ)',
+        heroTrust: 'Tư liệu văn hoá chính chủ từ Trung tâm Bảo tồn Di tích Cố đô Huế · Đồng hành trải nghiệm cùng LaSoong.',
+        stKicker: 'Chương 01 · Ký ức Kinh thành', stTitle: 'Biên niên sử 143 năm Triều Nguyễn qua ba lớp di sản',
+        qzKicker: 'Chương 02 · Trắc nghiệm 30 giây', qzTitle: 'Nếu có một ngày ở Cố đô, bạn thuộc phong vị nào?',
+        cpKicker: 'Chương 03 · Trải nghiệm Cổ phục AI', cpTitle: 'Từ bức ảnh du lịch thông thường đến kỷ vật Triều Nguyễn',
+        expKicker: 'Chương 04 · Không gian sống động tại Huế', expTitle: 'Cuộn để đi qua sáu trải nghiệm Hoàng cung chính chủ',
+        ptKicker: 'Chương 07 · Hệ sinh thái đồng hành', ptTitle: 'Hành trình Cố đô trọn vẹn cùng LaSoong',
+        tkKicker: 'Chương 08 · Lên lịch & Biểu phí niêm yết', tkTitle: 'Chọn tuyến tham quan & gói trải nghiệm tuỳ chọn'
+      },
+      en: {
+        navStory: 'Heritage Chronicle', navQuiz: '30s Hue Quiz', navCostume: 'Nguyen Costumes', navExp: 'Royal Spaces', navTickets: 'Plan & Tariff', navCta: 'Plan Your Visit',
+        heroTitle: 'Imperial Hue — A night inside the Citadel',
+        heroDesc: 'Over two centuries since the Citadel rose beside the Perfume River, Court Music still echoes beneath glazed ceramic eaves. Slow down and step into Nguyen history before you arrive.',
+        heroCta1: 'Explore Hue’s story', heroCta2: 'Try royal attire free (0đ)',
+        heroTrust: 'Curated with official Hue Monuments Conservation Center archives and LaSoong.',
+        stKicker: 'Chapter 01 · Imperial Memory', stTitle: '143 years of Nguyen Dynasty craft across three layers',
+        qzKicker: 'Chapter 02 · 30-second Personality Match', qzTitle: 'With one day in Hue, which imperial mood fits you?',
+        cpKicker: 'Chapter 03 · Nguyen Attire AI Studio', cpTitle: 'From casual travel snapshots to sealed royal portraits',
+        expKicker: 'Chapter 04 · Official Citadel Venues', expTitle: 'Scroll through six living royal experiences',
+        ptKicker: 'Chapter 07 · Partner Ecosystem', ptTitle: 'Seamless Hue journeys curated alongside LaSoong',
+        tkKicker: 'Chapter 08 · Official Tariff & Itinerary', tkTitle: 'Select monument passes and optional digital keepsakes'
+      }
+    };
+
+    function setLang(l, btn) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[l][k]) el.textContent = I18N[l][k];
+      });
+      recalcOrder();
+    }
+
+    recalcOrder();
+
+    // =========================================================
+    // SCROLL CRAFT ENGINE: LENIS + PARALLAX + CURTAINS + 3D TILT
+    // =========================================================
+    (function initScrollCraftAndPhotoFx() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = Array.from(document.querySelectorAll('[data-reveal], [data-curtain]'));
+
+      if (reduced) {
+        revealEls.forEach(el => el.classList.add('is-in'));
+        return;
+      }
+
+      // Reveal & Curtain Wipe IntersectionObserver
+      const revObs = new IntersectionObserver((entries) => {
+        for (const en of entries) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-in');
+            revObs.unobserve(en.target);
+          }
+        }
+      }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(el => revObs.observe(el));
+
+      // Safety fallback: ensure visible or passed items never remain hidden inside scroll containers
+      function sweepInView() {
+        const vh = window.innerHeight || 800;
+        for (const el of revealEls) {
+          if (el.classList.contains('is-in')) continue;
+          const r = el.getBoundingClientRect();
+          if (r.top < vh * 1.05) el.classList.add('is-in');
+        }
+      }
+      setTimeout(sweepInView, 150);
+
+      // Optional Lenis inertial smooth scroll with clean anchor handling
+      let lenis = null;
+      window.addEventListener('DOMContentLoaded', () => {
+        if (typeof Lenis !== 'undefined') {
+          lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+          document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+              const id = link.getAttribute('href');
+              if (id && id.length > 1) {
+                const target = document.querySelector(id);
+                if (target && lenis) {
+                  e.preventDefault();
+                  lenis.scrollTo(target, { offset: -76 });
+                }
+              }
+            });
+          });
+        }
+      });
+
+      const progBar = document.getElementById('scrollProgressBar');
+      const heroVid = document.getElementById('heroVideo');
+      const heroH1 = document.querySelector('.hero-h1');
+      const parallaxCards = Array.from(document.querySelectorAll('[data-parallax]'));
+      const bgLayers = Array.from(document.querySelectorAll('[data-bg-parallax]'));
+
+      function tick(time) {
+        if (lenis) lenis.raf(time);
+
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progBar) {
+          progBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrollY / maxScroll)).toFixed(4) + ')';
+        }
+
+        // Hero cinema depth parallax
+        const vh = Math.max(600, window.innerHeight);
+        const heroProg = Math.min(1.2, Math.max(0, scrollY / vh));
+        if (heroVid) {
+          heroVid.style.transform = 'scale(' + (1 + heroProg * 0.09).toFixed(4) + ') translateY(' + (heroProg * 75).toFixed(1) + 'px)';
+        }
+        if (heroH1) {
+          heroH1.style.transform = 'translateY(' + (-heroProg * 36).toFixed(1) + 'px)';
+        }
+
+        // Subtle monument parallax drift
+        for (const card of parallaxCards) {
+          const factor = parseFloat(card.getAttribute('data-parallax') || '0');
+          const rect = card.getBoundingClientRect();
+          const distFromCenter = (rect.top + rect.height / 2 - vh / 2) / vh;
+          card.style.transform = 'translateY(' + (distFromCenter * factor * 140).toFixed(1) + 'px)';
+        }
+
+        // Atmospheric blurred backdrop parallax
+        for (const bg of bgLayers) {
+          const sec = bg.parentElement;
+          if (!sec) continue;
+          const r = sec.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) continue;
+          const dist = (r.top + r.height / 2 - vh / 2) / vh;
+          bg.style.transform = 'translate3d(0, ' + (dist * -54).toFixed(1) + 'px, 0) scale(1.12)';
+        }
+
+        sweepInView();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // 3D Magnetic Tilt + Cursor Specular Glare on Royal 19k Card
+      const tiltWrap = document.getElementById('royalTiltWrap');
+      const tiltCard = document.getElementById('royalTiltCard');
+      if (tiltWrap && tiltCard) {
+        tiltWrap.addEventListener('mousemove', (e) => {
+          const rect = tiltWrap.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const rotY = (x - 0.5) * 14;
+          const rotX = (0.5 - y) * 12;
+          tiltCard.style.transform = 'rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg) scale(1.015)';
+          tiltCard.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          tiltCard.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        });
+        tiltWrap.addEventListener('mouseleave', () => {
+          tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

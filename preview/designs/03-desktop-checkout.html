@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tùy chỉnh Quà lưu niệm &amp; Xác nhận đơn — LaSoong · Gian hàng Huế</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#1c1b1c",
+            "on-secondary-fixed-variant": "#4c463d",
+            "on-tertiary-container": "#868384",
+            "secondary": "#645d54",
+            "inverse-primary": "#cbc5c2",
+            "secondary-fixed": "#ebe1d5",
+            "on-secondary-fixed": "#201b14",
+            "on-secondary": "#ffffff",
+            "whisper-hairline": "rgba(27, 25, 23, 0.12)",
+            "surface-bright": "#fdf8f7",
+            "on-primary-fixed": "#1d1b19",
+            "surface-variant": "#e6e2e0",
+            "on-surface-variant": "#4b4640",
+            "mineral-charcoal": "#1B1917",
+            "surface-container": "#f1edec",
+            "surface-container-high": "#ebe7e6",
+            "cinnabar-vermilion": "#A83324",
+            "on-error": "#ffffff",
+            "imperial-jade": "#123D37",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#313030",
+            "on-surface": "#1c1b1b",
+            "on-background": "#1c1b1b",
+            "primary": "#000000",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f7f3f1",
+            "primary-fixed-dim": "#cbc5c2",
+            "soft-parchment": "#FBF8F3",
+            "primary-container": "#1d1b19",
+            "surface-dim": "#ddd9d8",
+            "outline": "#7d766f",
+            "weathered-stone": "#625B52",
+            "outline-variant": "#cec5bd",
+            "on-error-container": "#93000a",
+            "error": "#ba1a1a",
+            "tertiary-container": "#1c1b1c",
+            "surface": "#fdf8f7",
+            "on-primary-container": "#878380",
+            "on-tertiary-fixed-variant": "#484647",
+            "tertiary-fixed-dim": "#c9c5c6",
+            "warm-do-paper": "#F5F0E8",
+            "on-primary-fixed-variant": "#494644",
+            "background": "#fdf8f7",
+            "tertiary-fixed": "#e6e1e2",
+            "primary-fixed": "#e7e1de",
+            "surface-container-highest": "#e6e2e0",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#615e5b",
+            "secondary-fixed-dim": "#cfc5ba",
+            "tertiary": "#000000",
+            "secondary-container": "#ebe1d5",
+            "on-secondary-container": "#6a635a",
+            "inverse-on-surface": "#f4f0ef"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1.5rem",
+            "margin": "3rem",
+            "gutter": "2rem",
+            "space-lg": "3rem",
+            "space-sm": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-xl": "6rem"
+          },
+          "fontFamily": {
+            "body-md": ["Be Vietnam Pro"],
+            "headline-lg": ["Be Vietnam Pro"],
+            "body-lg": ["Be Vietnam Pro"],
+            "label-mono": ["Be Vietnam Pro"],
+            "headline-sm": ["Be Vietnam Pro"],
+            "body-sm": ["Be Vietnam Pro"],
+            "headline-md": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "body-md": ["1rem", { "lineHeight": "1.65", "fontWeight": "400" }],
+            "headline-lg": ["clamp(2.5rem, 5vw, 4.5rem)", { "lineHeight": "1.15", "letterSpacing": "-0.025em", "fontWeight": "500" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.65", "fontWeight": "400" }],
+            "label-mono": ["0.8125rem", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-sm": ["clamp(1.25rem, 2vw, 1.75rem)", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "headline-md": ["clamp(1.75rem, 3vw, 2.75rem)", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-warm-do-paper text-mineral-charcoal font-body-md text-body-md antialiased selection:bg-cinnabar-vermilion/15 selection:text-mineral-charcoal min-h-screen flex flex-col">
+<!-- Minimal Top Bar -->
+<header class="sticky top-0 w-full z-50 bg-warm-do-paper/90 backdrop-blur-md border-b border-whisper-hairline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-12 py-4 gap-4">
+<a class="inline-flex items-center gap-2 font-body-sm text-body-sm text-weathered-stone hover:text-mineral-charcoal transition-colors duration-200 whitespace-nowrap" href="#">
+<span>← Trở lại Gian hàng Huế</span>
+</a>
+<h1 class="hidden md:block font-headline-sm text-headline-sm text-mineral-charcoal text-center tracking-tight">
+        Tùy chỉnh Quà lưu niệm &amp; Xác nhận đơn
+      </h1>
+<div class="font-label-mono text-label-mono text-weathered-stone tabular-nums whitespace-nowrap">
+        02 / Xác nhận &amp; Thanh toán
+      </div>
+</div>
+</header>
+<!-- Main Content: Two-Column Asymmetric Layout (55% Left Gallery / 45% Right Summary Sheet) -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 py-10 md:py-14">
+<!-- Mobile Title -->
+<h1 class="md:hidden font-headline-md text-headline-md text-mineral-charcoal mb-8">
+      Tùy chỉnh Quà lưu niệm &amp; Xác nhận đơn
+    </h1>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+<!-- Left Gallery Column (55% -> 7 of 12 cols) -->
+<section class="lg:col-span-7 flex flex-col gap-8">
+<!-- Large Framed Museum-Print Preview -->
+<div class="bg-soft-parchment border border-whisper-hairline p-6 md:p-10">
+<!-- Inner Matting -->
+<div class="border border-whisper-hairline bg-warm-do-paper/40 p-3 md:p-5">
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover transition-opacity duration-300" data-alt="A museum-grade Vietnamese lacquerware and gold-leaf artwork depicting the imperial Ngọ Môn gate of Huế. Warm burnished gold leaf illuminates the traditional curved tiled roofs against deep mineral charcoal and cinnabar vermilion lacquer tones. Soft gallery lighting highlights the rich tactile texture of traditional sơn mài craftsmanship, evoking serene imperial heritage on a warm handmade dó-paper aesthetic." id="main-artwork-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGC32wfsltHbGuqo0BV0aa097ax5QrA2FQ8SKeuUnhcMUV14ZsqjZpy6Z_rOBWXHlsTiabnBH-nS8blZpFDudksdta8kjKu39k2sR0BDy-G09QmDJNbtcig8534h3Dj7YJJ6G43_wJ_w51OUmYuPRzlOM6XCsINcmoWMZprXow3kOS-vl6gk_krwCCnCwELIE-eW5y9RRsTsLm46oOot_YcxO-rD2qtEHZtdTknuMjfGKBcOczLCbfbx89yzPCfVI"/>
+</div>
+<!-- Crisp Ivory Bottom Band -->
+<div class="bg-soft-parchment border-t border-whisper-hairline px-5 py-4 mt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<p class="font-label-mono text-label-mono text-weathered-stone uppercase tracking-wider">
+<span id="preview-artwork-title">Ngọ Môn Hoàng Kim</span> · Ấn bản Kỹ thuật số
+                </p>
+<p class="font-headline-sm text-headline-sm text-mineral-charcoal mt-1" id="preview-recipient-name">
+                  Nguyễn Minh Anh
+                </p>
+</div>
+<div class="flex flex-col sm:items-end gap-0.5 font-label-mono text-label-mono text-weathered-stone tabular-nums">
+<span>Ngày tham quan: <strong class="font-medium text-mineral-charcoal" id="preview-visit-date">20/12/2026</strong></span>
+<span class="text-mineral-charcoal/80">LS-HUE-2026-0842</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3 Clickable Artwork Frame Thumbnails -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-mono text-label-mono text-weathered-stone">CHỌN TÁC PHẨM</span>
+<span class="font-body-sm text-body-sm text-weathered-stone">Độ phân giải 4K · Chứng nhận độc bản</span>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<!-- Thumbnail 1: Active -->
+<button class="artwork-thumb group text-left border border-mineral-charcoal bg-soft-parchment p-2 transition-colors duration-200 focus:outline-none" data-artwork="Ngọ Môn Hoàng Kim" type="button">
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container mb-2.5">
+<img class="w-full h-full object-cover" data-alt="A close-up museum print of Ngọ Môn Hoàng Kim, Vietnamese traditional lacquer and gold-leaf art of Huế's Meridian Gate. Rich mineral charcoal background with gleaming 24k gold leaf architectural details and subtle cinnabar vermilion accents, photographed under soft gallery lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCqpsh5qLK9pbtX2wdlrMG28oCjPXVyWgsVc0VlF7IR6wAJgvB0QvYeMaS76T0XpCbbSVceY0zOnDBzwfe9z4Ckcsm3zL_-ay9OE1r1zohBY3vtHBRBkiWC0MWUorlbku31Kv9l5E5ZxoPXOmNnhcTdx4eX3tvCLh04-jnnitGjp9hEjMqHY8pbVa0rI6ZVODO4fQ5XeVWdVX5jgroM12k8wuRIhbFHDwejoiSENlBvdE8si-YW8G73suEIpZ_MvQ"/>
+</div>
+<p class="font-body-sm text-body-sm font-medium text-mineral-charcoal truncate">Ngọ Môn Hoàng Kim</p>
+</button>
+<!-- Thumbnail 2 -->
+<button class="artwork-thumb group text-left border border-whisper-hairline hover:border-mineral-charcoal/50 bg-soft-parchment p-2 transition-colors duration-200 focus:outline-none" data-artwork="Sông Hương Lục Bảo" type="button">
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container mb-2.5">
+<img class="w-full h-full object-cover" data-alt="A serene Vietnamese lacquerware painting titled Sông Hương Lục Bảo, depicting the Perfume River in Huế at dawn. Deep imperial jade green waters reflect misty mountains and a traditional wooden royal boat, accented with delicate silver and gold leaf on warm dó-paper tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW1XVkuovtIAOFKWXuaoXkI0heV_y58kKAiSmwsGSyj8xJqpoL_SDBKXn6e6HnWhs2yT6x_WdNVSqXmhDyENV6lv3JAOvWHGvzKd4yoFJgJ-9G7K-w9IsMw8ZVdCucee0QB1TBp2GbRh2_SxOnBybAtW3LS9J5DqdwII_6Axc7M9PE--YUl9N63woJOhfmtuj1THX3EehMsGteNrkMPPOVRSJtUqFo0X21CQE3OUCi_ZRm28VjEYuXI8jxM3RGbTo"/>
+</div>
+<p class="font-body-sm text-body-sm font-medium text-weathered-stone group-hover:text-mineral-charcoal truncate">Sông Hương Lục Bảo</p>
+</button>
+<!-- Thumbnail 3 -->
+<button class="artwork-thumb group text-left border border-whisper-hairline hover:border-mineral-charcoal/50 bg-soft-parchment p-2 transition-colors duration-200 focus:outline-none" data-artwork="Nhật Bình Son Đỏ" type="button">
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container mb-2.5">
+<img class="w-full h-full object-cover" data-alt="An intricate Vietnamese royal textile and lacquer illustration titled Nhật Bình Son Đỏ, showcasing the imperial Nguyễn dynasty Nhật Bình robe. Vibrant cinnabar vermilion silk with gold-embroidered phoenix motifs and cloud patterns set against a warm parchment museum background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9aIF0RWNOcfU_oIzmwoMt0SBP80ktTi3Di_QcOfH557nJ1YiDHIHz48i0Z23KXKGHQzDxSSqmyFCLgOktsNUxBS1o21uQPHShtrcB58Ud19IrvlBVMTt78_5pskEi2Nu5fje2LT2gCSqC3yDJjImZAAVNzT1MrufAesvvsuEnEBcT-yvI9bAsl5bp7Gj__wXthv6_QbEpVmSHsS6hB6UvbZ2y2kzQ25qxuUjQUVeBqR2VtytFSmarIME4dnInERo"/>
+</div>
+<p class="font-body-sm text-body-sm font-medium text-weathered-stone group-hover:text-mineral-charcoal truncate">Nhật Bình Son Đỏ</p>
+</button>
+</div>
+</div>
+<!-- Two Clean Architectural Form Fields Side-by-Side -->
+<div class="border-t border-whisper-hairline pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-mono text-label-mono text-weathered-stone mb-2" for="input-recipient">
+              Tên người nhận
+            </label>
+<input class="w-full bg-soft-parchment border border-whisper-hairline px-4 py-3 font-body-md text-body-md text-mineral-charcoal focus:border-mineral-charcoal focus:ring-0 focus:outline-none transition-colors duration-200" id="input-recipient" type="text" value="Nguyễn Minh Anh"/>
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-weathered-stone mb-2" for="input-date">
+              Ngày tham quan
+            </label>
+<input class="w-full bg-soft-parchment border border-whisper-hairline px-4 py-3 font-label-mono text-label-mono text-mineral-charcoal tabular-nums focus:border-mineral-charcoal focus:ring-0 focus:outline-none transition-colors duration-200" id="input-date" type="text" value="20/12/2026"/>
+</div>
+</div>
+</section>
+<!-- Right Legal Two-Issuer Summary Sheet (45% -> 5 of 12 cols) -->
+<aside class="lg:col-span-5 bg-soft-parchment border border-whisper-hairline p-8 md:p-10 lg:sticky lg:top-24">
+<h2 class="font-headline-sm text-headline-sm text-mineral-charcoal mb-6">
+          Chi tiết đơn hàng
+        </h2>
+<!-- Group 1: Trung tâm BTDT Huế -->
+<div class="pb-6">
+<p class="font-label-mono text-label-mono text-weathered-stone mb-3">
+            VÉ THAM QUAN · TRUNG TÂM BTDT HUẾ
+          </p>
+<div class="flex justify-between items-baseline gap-4">
+<span class="font-body-md text-body-md text-mineral-charcoal">
+              Đại Nội Huế — 1 người lớn
+            </span>
+<span class="font-label-mono text-label-mono text-mineral-charcoal tabular-nums whitespace-nowrap">
+              200.000đ
+            </span>
+</div>
+</div>
+<!-- Thin Hairline Rule -->
+<div class="border-t border-whisper-hairline"></div>
+<!-- Group 2: LaSoong / TPI -->
+<div class="py-6">
+<p class="font-label-mono text-label-mono text-weathered-stone mb-3">
+            QUÀ TẶNG SỐ · LASOONG / TPI
+          </p>
+<div class="flex justify-between items-baseline gap-4">
+<span class="font-body-md text-body-md text-mineral-charcoal">
+              Digital Souvenir — <span id="summary-artwork-name">Ngọ Môn Hoàng Kim</span>
+</span>
+<span class="font-label-mono text-label-mono text-mineral-charcoal tabular-nums whitespace-nowrap">
+              19.000đ
+            </span>
+</div>
+</div>
+<!-- Total Row -->
+<div class="border-t border-whisper-hairline pt-5 pb-6 flex justify-between items-baseline">
+<span class="font-body-md text-body-md font-medium text-mineral-charcoal">Tổng thanh toán</span>
+<span class="font-headline-sm text-headline-sm text-mineral-charcoal tabular-nums">219.000đ</span>
+</div>
+<!-- Subtle Vermilion-Bordered Transparency Notice -->
+<div class="border-l-2 border-cinnabar-vermilion bg-warm-do-paper/70 px-4 py-3.5 mb-8">
+<p class="font-body-sm text-body-sm text-mineral-charcoal/90 leading-relaxed">
+            Hai chứng từ riêng sẽ được xuất: vé tham quan của Trung tâm BTDT Cố đô Huế và hóa đơn của LaSoong/TPI.
+          </p>
+</div>
+<!-- Clean Guest Contact Fields -->
+<form class="flex flex-col gap-5" id="checkout-form">
+<div>
+<label class="block font-label-mono text-label-mono text-weathered-stone mb-2" for="guest-name">
+              Họ tên
+            </label>
+<input class="w-full bg-warm-do-paper/40 border border-whisper-hairline px-4 py-3 font-body-md text-body-md text-mineral-charcoal placeholder:text-weathered-stone/50 focus:border-mineral-charcoal focus:ring-0 focus:outline-none transition-colors duration-200" id="guest-name" placeholder="Nguyễn Minh Anh" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-weathered-stone mb-2" for="guest-email">
+              Email nhận file &amp; vé
+            </label>
+<input class="w-full bg-warm-do-paper/40 border border-whisper-hairline px-4 py-3 font-body-md text-body-md text-mineral-charcoal placeholder:text-weathered-stone/50 focus:border-mineral-charcoal focus:ring-0 focus:outline-none transition-colors duration-200" id="guest-email" placeholder="minhanh@example.com" required="" type="email"/>
+</div>
+<!-- Single Primary Checkout CTA Button -->
+<button class="mt-3 w-full bg-cinnabar-vermilion text-on-primary font-body-md text-body-md font-medium py-4 px-6 rounded-DEFAULT hover:bg-cinnabar-vermilion/95 active:-translate-y-px transition-all duration-150 cursor-pointer" type="submit">
+            Xác nhận thanh toán 219.000đ
+          </button>
+</form>
+</aside>
+</div>
+</main>
+<!-- Minimal Editorial Footer -->
+<footer class="w-full bg-soft-parchment border-t border-whisper-hairline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-7xl mx-auto px-6 md:px-12 py-12 gap-6">
+<p class="font-body-sm text-body-sm text-weathered-stone">
+        © 2025 LaSoong Gian Hàng Huế · Trung Tâm Bảo Tồn Di Tích Cố Đô Huế
+      </p>
+<div class="flex flex-wrap gap-6 font-label-mono text-label-mono text-weathered-stone">
+<a class="hover:text-mineral-charcoal transition-colors duration-200" href="#">Chính Sách Bảo Mật</a>
+<a class="hover:text-mineral-charcoal transition-colors duration-200" href="#">Điều Khoản Sử Dụng</a>
+<a class="hover:text-mineral-charcoal transition-colors duration-200" href="#">Hỗ Trợ Du Khách</a>
+<a class="hover:text-mineral-charcoal transition-colors duration-200" href="#">Liên Hệ</a>
+</div>
+</div>
+</footer>
+<!-- Lightweight Vanilla JS for Live Customizer & Artwork Selection -->
+<script>
+    (function () {
+      const recipientInput = document.getElementById('input-recipient');
+      const dateInput = document.getElementById('input-date');
+      const previewRecipient = document.getElementById('preview-recipient-name');
+      const previewDate = document.getElementById('preview-visit-date');
+      const previewTitle = document.getElementById('preview-artwork-title');
+      const summaryArtwork = document.getElementById('summary-artwork-name');
+      const thumbs = document.querySelectorAll('.artwork-thumb');
+
+      recipientInput.addEventListener('input', function (e) {
+        previewRecipient.textContent = e.target.value.trim() || 'Nguyễn Minh Anh';
+      });
+
+      dateInput.addEventListener('input', function (e) {
+        previewDate.textContent = e.target.value.trim() || '20/12/2026';
+      });
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          const artworkName = thumb.getAttribute('data-artwork');
+          previewTitle.textContent = artworkName;
+          summaryArtwork.textContent = artworkName;
+
+          thumbs.forEach(function (t) {
+            t.classList.remove('border-mineral-charcoal');
+            t.classList.add('border-whisper-hairline');
+            const label = t.querySelector('p');
+            if (label) {
+              label.classList.remove('text-mineral-charcoal');
+              label.classList.add('text-weathered-stone');
+            }
+          });
+
+          thumb.classList.remove('border-whisper-hairline');
+          thumb.classList.add('border-mineral-charcoal');
+          const activeLabel = thumb.querySelector('p');
+          if (activeLabel) {
+            activeLabel.classList.remove('text-weathered-stone');
+            activeLabel.classList.add('text-mineral-charcoal');
+          }
+        });
+      });
+    })();
+  </script>
+</body></html>

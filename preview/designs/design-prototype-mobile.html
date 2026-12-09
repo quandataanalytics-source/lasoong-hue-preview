@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile 390px Darkroom Cinema — LaSoong · Cố đô Huế</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./darkroom-cinema.css" />
+</head>
+<body class="mob-viewport-body" style="padding-top: 84px; padding-bottom: 48px;">
+  <div class="mob-stage-backdrop" aria-hidden="true"></div>
+  <header class="top-nav">
+    <div class="container top-nav-inner" style="height: 68px;">
+      <a href="design-prototype-desktop.html" class="wordmark" style="letter-spacing:0.04em;">LaSoong Huế (390px)</a>
+      <div class="ba-controls" style="margin-bottom:0;">
+        <button type="button" class="btn-pill-dark is-active" onclick="showScr('s1', this)">1. Di sản Huế</button>
+        <button type="button" class="btn-pill-dark" onclick="showScr('s2', this)">2. Thử 0đ → 19k</button>
+        <button type="button" class="btn-pill-dark" onclick="showScr('s3', this)">3. Audio &amp; Bản đồ 29k</button>
+        <button type="button" class="btn-pill-dark" onclick="showScr('s4', this)">4. Hai hoá đơn</button>
+      </div>
+      <div class="lang-toggle">
+        <button type="button" class="lang-btn is-active" onclick="setMobLang('vi', this)">VI</button>
+        <button type="button" class="lang-btn" onclick="setMobLang('en', this)">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="display:flex; justify-content:center; padding: 16px;">
+    <div style="width:min(390px, 100%); background:var(--bg-ground); border:1px solid var(--gold);">
+      <!-- SCREEN 1: CULTURAL HERO & PARTNER VALUE -->
+      <section id="s1">
+        <div style="position:relative; height:470px; overflow:hidden; border-bottom:1px solid var(--rule);">
+          <video autoplay muted loop playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" src="../../assets/official-hue/videos/da-yen-dem-hoang-cung.mp4" poster="../../assets/nano-banana/mobile/mobile-hero-ngo-mon-vertical.png"></video>
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,18,16,0.45) 0%, rgba(20,18,16,0.95) 100%);"></div>
+          <div style="position:relative; z-index:2; height:100%; padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
+            <strong style="font-size:12.5px; letter-spacing:0.06em;">LaSoong · Cố đô Huế</strong>
+            <div>
+              <h1 style="margin:0 0 10px; font-size:32px; font-weight:200; line-height:1.1;" data-m="m1H">Cố đô Huế — Một đêm trong Hoàng cung</h1>
+              <p style="margin:0 0 14px; font-size:13.5px; color:var(--ink-2);" data-m="m1P">Khám phá di sản 143 năm Triều Nguyễn, thử cổ phục AI 0đ và lên lịch trình đi Huế tại một điểm chạm.</p>
+              <button type="button" class="btn-cinnabar btn-sm" style="width:100%;" onclick="jumpScr(1)" data-m="m1Btn">Thử mặt bạn vào Cổ phục (0đ)</button>
+            </div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <div class="kicker-gold" style="font-size:12px; margin-bottom:6px;">Hành trình Cố đô đồng bộ trên LaSoong</div>
+          <div class="val-list" style="margin-bottom:0;">
+            <div class="val-row" style="padding-block:10px;"><div><strong style="font-size:13.5px;">Kết nối sẵn 6 trải nghiệm Hoàng cung</strong></div><span class="val-tag">Thuận tiện</span></div>
+            <div class="val-row" style="padding-block:10px;"><div><strong style="font-size:13.5px;">Gợi ý 2 trạm chạm NFC Bức tường số</strong></div><span class="val-tag">Miễn phí</span></div>
+            <div class="val-row" style="padding-block:10px; border-bottom:0;"><div><strong style="font-size:13.5px;">Thẻ giảm 15% Hữu Vu &amp; quà La’art</strong></div><span class="val-tag">&gt;150k</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: HONEST EVERYDAY PHOTO VS 19K PACK -->
+      <section id="s2" class="mob-sec-backdrop" hidden style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <div class="sec-bg-media sec-bg-duyetthi" aria-hidden="true"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px;">Thử miễn phí 0đ → Mở khoá 19.000đ</strong>
+          <span style="font-size:12px; color:var(--gold);">Story 1080×1920</span>
+        </div>
+
+        <div class="ba-controls" style="margin-bottom:0;">
+          <button type="button" class="btn-pill-dark is-active" onclick="toggleMobCompare('royal', this)">Gói 19.000đ: Cổ phục + Triện son</button>
+          <button type="button" class="btn-pill-dark" onclick="toggleMobCompare('everyday', this)">Chụp du lịch thường</button>
+        </div>
+
+        <img id="mobCompareImg" src="../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png" alt="So sánh ảnh cổ phục và chụp thường" style="width:100%; aspect-ratio:9/14; max-height:370px; object-fit:cover; border:1px solid var(--gold);" />
+        <div id="mobCompareCap" class="micro-trust">Bộ 3 ảnh AI Nhật Bình / Long Bào 1080×1920 đóng dấu triện son + Thẻ giảm 15% Hữu Vu.</div>
+
+        <div class="qr-box" style="padding:12px;">
+          <svg width="68" height="68" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="27" height="27" fill="#EDE7DC"/><path d="M2 2h7v7H2V2zm1.5 1.5v4h4v-4h-4zM5 5h1v1H5V5zm13-3h7v7h-7V2zm1.5 1.5v4h4v-4h-4zM21 5h1v1h-1V5zM2 18h7v7H2v-7zm1.5 1.5v4h4v-4h-4zM5 21h1v1H5v-1zm6-17h2v2h-2V4zm3 0h2v2h-2V4zm-3 3h2v2h-2V7zm3 3h2v2h-2v-2zm-3 3h2v2h-2v-2zm3 3h2v2h-2v-2zm3-3h2v2h-2v-2zm3 3h2v2h-2v-2zm-3 3h2v2h-2v-2zm3 3h2v2h-2v-2zm-6 3h2v2h-2v-2zm-10-9h2v2H5v-2zm3 0h2v2H8v-2z" fill="#141210"/></svg>
+          <div>
+            <strong style="color:var(--gold); font-size:14.5px;" id="mobQrTxt">Quét VietQR · 19.000đ</strong>
+            <div class="micro-trust">Mở khoá 3 ảnh HD + Thẻ &gt;150k + Mã Tour Đêm.</div>
+          </div>
+        </div>
+
+        <label class="bridge-box" style="padding:12px; display:block; cursor:pointer;">
+          <div style="font-size:13px; font-weight:600; color:var(--gold);">
+            <input type="checkbox" id="mobBridgeChk" style="accent-color:var(--gold); margin-right:6px;" onchange="syncMobBridge()" />
+            Chọn kèm Vé Đại Nội Huế (+200.000đ theo biểu phí)
+          </div>
+          <div class="micro-trust" style="margin-top:4px;">Giữ nguyên giá niêm yết &amp; xuất 2 hoá đơn tách biệt.</div>
+        </label>
+
+        <button type="button" id="mobUnlockBtn" class="btn-cinnabar btn-sm" style="width:100%;" onclick="jumpScr(3)">Mở khoá HD ngay · 19.000đ</button>
+      </section>
+
+      <!-- SCREEN 3: AUDIO GUIDE & MAP 29K -->
+      <section id="s3" class="mob-sec-backdrop" hidden style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <div class="sec-bg-media sec-bg-songhuong" aria-hidden="true"></div>
+        <span class="kicker-gold" style="margin-bottom:0;">Audio Thuyết minh &amp; Bản đồ · 29.000đ</span>
+        <h2 style="margin:0; font-size:22px; font-weight:200;">12 điểm nghe tai nghe &amp; lộ trình né nắng</h2>
+        <div class="val-list" style="margin-bottom:0;">
+          <div class="val-row" style="padding-block:10px;"><div><strong>Audio 12 điểm song ngữ Việt – Anh</strong><small>Nghe kể chuyện lịch sử ngay trên trình duyệt bằng tai nghe</small></div></div>
+          <div class="val-row" style="padding-block:10px;"><div><strong>07:30 Ngọ Môn &amp; Trạm chạm NFC</strong><small>Điểm chạm lưu tên miễn phí &amp; góc vắng đoàn tour</small></div></div>
+          <div class="val-row" style="padding-block:10px;"><div><strong>10:00 – 14:30 Duyệt Thị Đường &amp; Thiệu Phương</strong><small>Tránh nắng trưa &amp; dùng trà sen, cổ phục giảm 15%</small></div></div>
+          <div class="val-row" style="padding-block:10px; border-bottom:0;"><div><strong>19:00 Dạ Yến &amp; Cẩm nang offline</strong><small>Gợi ý chia vé 2–5 ngày và quán ngon quanh Kinh thành</small></div></div>
+        </div>
+        <div class="guide-script-box" style="padding:10px 12px; font-size:12.5px;">
+          Nghe thử đoạn Ngọ Môn kèm nền Nhã nhạc Cung đình (NSND Bạch Hạc):
+        </div>
+        <audio controls style="width:100%;" src="../../assets/official-hue/audio/nha-nhac-nsnd-bach-hac.mp3"></audio>
+        <button type="button" class="btn-outline btn-sm" style="width:100%;" onclick="jumpScr(3)">Sang màn Thanh toán 2 hoá đơn</button>
+      </section>
+
+      <!-- SCREEN 4: SPLIT-ISSUER CHECKOUT -->
+      <section id="s4" class="mob-sec-backdrop" hidden style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <div class="sec-bg-media sec-bg-ngomon" aria-hidden="true"></div>
+        <h2 style="margin:0; font-size:22px; font-weight:200;">Thanh toán hai hoá đơn tách biệt</h2>
+        <div class="inv-line"><span>1. Trung tâm BTDT Huế (Đại Nội)</span><strong class="num">200.000đ</strong></div>
+        <div class="inv-line"><span>2. LaSoong (Cổ phục AI 19k)</span><strong class="num" style="color:var(--gold);">19.000đ</strong></div>
+        <div class="inv-line" style="border-bottom:0; font-size:16px;"><strong>Tổng thanh toán</strong><strong class="num" style="color:var(--gold);">219.000đ</strong></div>
+        <div class="legal-alert">Hai chứng từ tách biệt theo đúng thẩm quyền phát hành: vé nhà nước (TTBT Huế) và gói trải nghiệm số (LaSoong).</div>
+        <button type="button" class="btn-gold btn-sm" style="width:100%;" onclick="document.getElementById('mobFin').hidden=false;">Thanh toán VietQR · 219.000đ</button>
+        <div id="mobFin" class="micro-trust" style="border:1px solid var(--rule); padding:10px;" hidden>Bản mẫu Mobile 390px đã hiển thị đủ cơ chế tách 2 hoá đơn.</div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function showScr(id, btn) {
+      ['s1', 's2', 's3', 's4'].forEach(k => document.getElementById(k).hidden = (k !== id));
+      document.querySelectorAll('.top-nav .btn-pill-dark').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+    }
+    function jumpScr(idx) {
+      const btns = document.querySelectorAll('.top-nav .btn-pill-dark');
+      showScr('s' + (idx + 1), btns[idx]);
+    }
+    function toggleMobCompare(mode, btn) {
+      btn.parentElement.querySelectorAll('.btn-pill-dark').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const img = document.getElementById('mobCompareImg');
+      const cap = document.getElementById('mobCompareCap');
+      if (mode === 'royal') {
+        img.src = '../../assets/ai-cophuc-samples/story-01-nhat-binh-chan-dung.png';
+        img.style.objectPosition = 'center center';
+        cap.textContent = 'Bộ 3 ảnh AI Nhật Bình / Long Bào 1080×1920 đóng dấu triện son + Thẻ giảm 15% Hữu Vu.';
+      } else {
+        img.src = '../../assets/official-hue/thieu-phuong/thuong-tra-thieu-phuong.png';
+        img.style.objectPosition = 'center center';
+        cap.textContent = 'Ảnh chụp du lịch thông thường bằng điện thoại, chưa có trang phục cổ phục hay khung Story triện son.';
+      }
+    }
+    function syncMobBridge() {
+      const on = document.getElementById('mobBridgeChk').checked;
+      document.getElementById('mobQrTxt').textContent = on ? 'Quét VietQR · 219.000đ' : 'Quét VietQR · 19.000đ';
+      document.getElementById('mobUnlockBtn').textContent = on ? 'Mở khoá + Vé Huế · 219.000đ' : 'Mở khoá HD ngay · 19.000đ';
+    }
+    function setMobLang(l, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      if (l === 'en') {
+        document.querySelector('[data-m="m1H"]').textContent = 'Imperial Hue — A night inside the Citadel';
+        document.querySelector('[data-m="m1P"]').textContent = 'Discover 143 years of Nguyen heritage, preview AI Royal Attire free, and plan your Hue itinerary in one place.';
+        document.querySelector('[data-m="m1Btn"]').textContent = 'Try Royal Attire Free (0đ)';
+      } else {
+        document.querySelector('[data-m="m1H"]').textContent = 'Cố đô Huế — Một đêm trong Hoàng cung';
+        document.querySelector('[data-m="m1P"]').textContent = 'Khám phá di sản 143 năm Triều Nguyễn, thử cổ phục AI 0đ và lên lịch trình đi Huế tại một điểm chạm.';
+        document.querySelector('[data-m="m1Btn"]').textContent = 'Thử mặt bạn vào Cổ phục (0đ)';
+      }
+    }
+  </script>
+</body>
+</html>

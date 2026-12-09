@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ ảnh Kết xuất trực tiếp từ Figma Darkroom — LaSoong Huế</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./darkroom-cinema.css" />
+</head>
+<body style="padding-top: 36px; padding-bottom: 64px;">
+  <main class="container">
+    <div class="sec-head" style="margin-bottom:32px;">
+      <div>
+        <span class="kicker-gold">FIGMA DESIGN FILE · HDc6BqsgZrI56RaaLwzJTq</span>
+        <h1 class="sec-h2">Toàn bộ màn hình đã dựng trên Figma (Hallmark Darkroom)</h1>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <p class="sec-lead">Ảnh kết xuất trực tiếp từ các Artboard trong file Figma. Bấm từng ảnh để phóng to hoặc mở file Figma gốc.</p>
+        <div>
+          <a href="https://www.figma.com/design/HDc6BqsgZrI56RaaLwzJTq" target="_blank" rel="noopener" class="btn-gold btn-sm">Mở file Figma trực tiếp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-cards" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom:28px;">
+      <article class="why-card" onclick="openFg('./figma-previews/flow-19k/d1-step1-try0d.png', 'Figma Page 2 · Step 1 Tải Selfie Thử Miễn Phí (0đ)')" style="cursor:zoom-in;">
+        <img src="./figma-previews/flow-19k/d1-step1-try0d.png" alt="Figma Step 1 Tải Selfie 0đ" style="aspect-ratio:auto;" />
+        <div class="why-card-body">
+          <span class="why-card-num">PAGE 2 · BƯỚC 1 / 0Đ</span>
+          <h3 class="why-card-title">Tải selfie thử miễn phí 15 giây</h3>
+        </div>
+      </article>
+
+      <article class="why-card" onclick="openFg('./figma-previews/flow-19k/d2-step2-unlock19k.png', 'Figma Page 2 · Step 2 Xem trước Watermark + VietQR 19k + Cầu nối Vé 200k')" style="cursor:zoom-in;">
+        <img src="./figma-previews/flow-19k/d2-step2-unlock19k.png" alt="Figma Step 2 Money Screen 19k" style="aspect-ratio:auto;" />
+        <div class="why-card-body">
+          <span class="why-card-num">PAGE 2 · BƯỚC 2 / MONEY SCREEN 19.000Đ</span>
+          <h3 class="why-card-title">Xem trước Watermark + VietQR + Gộp Vé Đại Nội 200k</h3>
+        </div>
+      </article>
+    </div>
+
+    <div class="why-cards">
+      <article class="why-card" onclick="openFg('./figma-previews/01-desktop.png', 'Figma Page 1 · Trang chủ Desktop Darkroom (1440×4508)')" style="cursor:zoom-in;">
+        <img src="./figma-previews/01-desktop.png" alt="Figma Desktop Darkroom" style="aspect-ratio:16/10; object-position:top;" />
+        <div class="why-card-body">
+          <span class="why-card-num">PAGE 1 · DESKTOP 1440PX</span>
+          <h3 class="why-card-title">Trang chủ Darkroom Cinema</h3>
+        </div>
+      </article>
+
+      <article class="why-card" onclick="openFg('./figma-previews/02-studio.png', 'Figma Page 1 · Studio Cổ Phục AI 19k (1440×963)')" style="cursor:zoom-in;">
+        <img src="./figma-previews/02-studio.png" alt="Figma Studio 19k" style="aspect-ratio:16/10; object-position:top;" />
+        <div class="why-card-body">
+          <span class="why-card-num">PAGE 1 · STUDIO 19K</span>
+          <h3 class="why-card-title">Màn hình Studio Cổ phục + Thẻ Đặc quyền</h3>
+        </div>
+      </article>
+
+      <article class="why-card" onclick="openFg('./figma-previews/04-mobile-checkout.png', 'Figma Page 1 · Mobile Checkout 2 Hoá Đơn (390px)')" style="cursor:zoom-in;">
+        <img src="./figma-previews/04-mobile-checkout.png" alt="Figma Mobile Checkout" style="aspect-ratio:16/10; object-position:top;" />
+        <div class="why-card-body">
+          <span class="why-card-num">PAGE 1 · MOBILE 390PX</span>
+          <h3 class="why-card-title">Thanh toán tách 2 hoá đơn trên di động</h3>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div id="fgModal" class="modal-backdrop" hidden onclick="if(event.target===this) this.hidden=true">
+    <div style="max-width:960px; width:100%; background:var(--bg-ground); border:1px solid var(--gold); padding:16px; max-height:92svh; overflow:auto;">
+      <img id="fgImg" src="./figma-previews/flow-19k/d2-step2-unlock19k.png" alt="Phóng to Figma" style="width:100%;" />
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+        <span id="fgCap" class="micro-trust">Figma Screen</span>
+        <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('fgModal').hidden=true">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openFg(src, cap) {
+      document.getElementById('fgImg').src = src;
+      document.getElementById('fgCap').textContent = cap;
+      document.getElementById('fgModal').hidden = false;
+    }
+  </script>
+</body>
+</html>
